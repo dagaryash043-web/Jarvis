@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Cat assistant avatar">
+  <circle cx="48" cy="48" r="46" fill="#141414"/>
+  <path d="M22 40 18 15c-.5-3.8 3.8-6 6.7-3.5L41 25Z" fill="#F0A04B"/>
+  <path d="M74 40 78 15c.5-3.8-3.8-6-6.7-3.5L55 25Z" fill="#F0A04B"/>
+  <path d="M24 34 22 21l12 8Z" fill="#F8C9B0"/>
+  <path d="M72 34 74 21l-12 8Z" fill="#F8C9B0"/>
+  <ellipse cx="48" cy="54" rx="31" ry="28" fill="#F0A04B"/>
+  <path d="M48 26c5 0 8 2 10 5l-4 5-6-4-6 4-4-5c2-3 5-5 10-5Z" fill="#D98535"/>
+  <path d="M28 42c3-1 6 0 8 2M68 42c-3-1-6 0-8 2" fill="none" stroke="#D98535" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="36" cy="55" rx="4.4" ry="5.6" fill="#1E1B18"/>
+  <ellipse cx="60" cy="55" rx="4.4" ry="5.6" fill="#1E1B18"/>
+  <circle cx="37.5" cy="53" r="1.6" fill="#FFF8EE"/>
+  <circle cx="61.5" cy="53" r="1.6" fill="#FFF8EE"/>
+  <ellipse cx="48" cy="63" rx="14" ry="11" fill="#FBE3CF"/>
+  <path d="M48 61.5 45 59.5h6Z" fill="#D96B6B"/>
+  <path d="M48 62v3.5M48 65.5c-1.5 2-4 2-5 .5M48 65.5c1.5 2 4 2 5 .5" fill="none" stroke="#4A3324" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20 58h9M22 64l8-1M76 58h-9M74 64l-8-1" stroke="#4A3324" stroke-width="1.8" stroke-linecap="round"/>
+  <ellipse cx="26" cy="63" rx="4.5" ry="2.6" fill="#F28B82" opacity="0.55"/>
+  <ellipse cx="70" cy="63" rx="4.5" ry="2.6" fill="#F28B82" opacity="0.55"/>
+</svg>
