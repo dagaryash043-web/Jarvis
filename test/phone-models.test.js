@@ -1,0 +1,208 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {startServer} from '../server/index.js';
+import {launchBrowser} from '../server/browser.js';
+import {fakeEngine} from './fake-engine.js';
+
+async function checkDrawers(page) {
+  const session = await page.context().newCDPSession(page);
+  const touch = (type, x, y) => session.send('Input.dispatchTouchEvent', {
+    type, touchPoints: x == null ? [] : [{x,y}]
+  });
+  const swipe = async (x, dx, y=335, dy=0, cancel=false) => {
+    await touch('touchStart',x,y);
+    for (let i=1;i<=8;i++) await touch('touchMove',x+dx*i/8,y+dy*i/8);
+    await touch(cancel?'touchCancel':'touchEnd');
+  };
+  const check = async side => {
+    assert.ok(await page.locator('#app').count(), page.url());
+    assert.equal(await page.locator('#app').getAttribute('data-drawer'),side);
+    assert.equal(await page.locator('main').evaluate(n=>n.inert),Boolean(side));
+    await page.evaluate(()=>Promise.all(document.querySelector('#app').getAnimations({subtree:true})
+      .filter(a=>['transform','clip-path'].includes(a.transitionProperty)).map(a=>a.finished.catch(()=>{}))));
+  };
+  const shot = async name => {
+    if(process.env.JARVIS_PHONE_SHOTS)await page.screenshot({path:path.join(process.env.JARVIS_PHONE_SHOTS,name+'.png')});
+  };
+  assert.equal(await page.locator('.phone-bar').count(),0);
+  assert.equal(await page.locator('#sidebar-toggle').getAttribute('aria-expanded'),'false');
+  assert.ok(await page.locator('#more-options').isVisible());
+  await swipe(90,22);
+  await check('');
+  await swipe(80,47,385,-145);
+  await check('');
+  await swipe(70,200,335,0,true);
+  await check('');
+  const field = await page.locator('#prompt').boundingBox();
+  await swipe(60,195,field.y+12);
+  await check('');
+  await swipe(62,215);
+  await check('chats');
+  assert.equal(await page.locator('#sidebar-toggle').getAttribute('aria-expanded'),'true');
+  await shot('chats');
+  await swipe(271,-203);
+  await check('');
+  await swipe(310,-187);
+  await check('widgets');
+  await page.locator('#gpu-memory').waitFor();
+  assert.ok((await page.locator('#agent-nav').boundingBox()).y > (await page.locator('#plugins-nav').boundingBox()).y);
+  await shot('widgets');
+  await swipe(122,198);
+  await check('');
+  await page.locator('#more-options').tap();
+  await page.locator('#model-chip').tap();
+  await page.locator('#model-dialog[open]').waitFor();
+  await swipe(65,200);
+  await check('');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#prompt').inputValue(),'Another message');
+  await page.locator('#sidebar-toggle').tap();
+  await page.keyboard.press('Escape');
+  await check('');
+  await page.locator('#more-options').tap();
+  await page.locator('#plugins-nav').tap();
+  await page.locator('#plugins-screen').waitFor();
+  await check('');
+  await swipe(55,205,28);
+  await check('chats');
+  await page.touchscreen.tap(379,317);
+  await check('');
+  await swipe(322,-198,28);
+  await check('widgets');
+  await page.locator('#agent-nav').tap();
+  await page.locator('#agent-screen').waitFor();
+  await check('');
+  await swipe(70,200,28);
+  await check('chats');
+  await page.locator('#sidebar-toggle').tap();
+  await check('');
+  await page.setViewportSize({width:844,height:390});
+  await page.locator('#more-options').tap();
+  await check('widgets');
+  await page.touchscreen.tap(610,120);
+  await check('');
+  await page.setViewportSize({width:320,height:660});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.locator('#sidebar-toggle').tap();
+  await check('chats');
+  assert.equal(await page.locator('#sidebar').evaluate(n=>getComputedStyle(n).transitionDuration),'0s');
+  await page.setViewportSize({width:1280,height:800});
+  await page.locator('#app:not([data-phone])').waitFor();
+  await check('');
+  await page.locator('#more-options').click();
+  await page.locator('#utility-menu:popover-open').waitFor();
+  await page.keyboard.press('Escape');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await session.detach();
+}
+
+test('phone model switcher, chat history and swipe drawers preserve drafts and respect touch controls',async t=>{
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'jarvis-phone-models-'));
+  const downloads=path.join(root,'Downloads'), prev=process.env.JARVIS_MODELS_DIRS;
+  process.env.JARVIS_MODELS_DIRS=downloads;
+  let server,browser,engine;
+  t.after(async()=>{
+    await browser?.close();
+    await engine?.restore();
+    await server?.close();
+    if(prev===undefined)delete process.env.JARVIS_MODELS_DIRS;
+    else process.env.JARVIS_MODELS_DIRS=prev;
+    await fs.rm(root,{recursive:true,force:true,maxRetries:4});
+  });
+  await fs.mkdir(downloads);
+  server=await startServer({port:0,host:'127.0.0.1',dataDir:path.join(root,'data'),preloadModel:false,allowRemote:false});
+  engine=fakeEngine(server.localModels);
+  browser=await launchBrowser();
+  const page=await browser.newPage({viewport:{width:360,height:760},hasTouch:true,serviceWorkers:'block'});
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.setDefaultTimeout(20000);
+  await page.route(url=>url.hostname!=='127.0.0.1',route=>route.abort());
+  await page.goto(server.url);
+  const chip=page.locator('#composer .composer-model-switch');
+  await page.locator('#sidebar-toggle').waitFor();
+  await page.locator('#jarvis-orb').waitFor();
+  await page.locator('#prompt').fill('Keep this draft');
+  await chip.tap();
+  await page.locator('#picker-scan').tap();
+  await page.locator('#agent-check',{hasText:'No GGUF files'}).waitFor();
+  for(const file of ['Harbor-7B.gguf','ignore.gguf.part','mmproj-vision.gguf'])
+    await fs.writeFile(path.join(downloads,file),'GGUF synthetic');
+  await page.locator('#picker-scan').tap();
+  await page.locator('#agent-check',{hasText:'1 GGUF file found'}).waitFor();
+  const entry=page.locator('#model-list [data-type="gguf"]');
+  assert.equal(await entry.count(),1);
+  assert.match(await entry.innerText(),/Load/);
+  assert.equal(server.localModels.loaded.size,0);
+  if(process.env.JARVIS_PHONE_SHOTS)await page.screenshot({path:path.join(process.env.JARVIS_PHONE_SHOTS,'picker.png')});
+  await entry.tap();
+  await page.locator('#model-dialog[open]').waitFor({state:'hidden'});
+  await page.waitForFunction(()=>document.querySelector('#composer .composer-model-switch').textContent.includes('Harbor'));
+  assert.equal(await page.locator('#prompt').inputValue(),'Keep this draft');
+  const active=(await server.store.getSettings()).activeModel;
+  assert.equal(active.type,'gguf');
+  for(let i=0;i<100 && !server.localModels.loaded.has(active.id);i++)await new Promise(r=>setTimeout(r,20));
+  assert.ok(server.localModels.loaded.has(active.id));
+  await fs.writeFile(path.join(downloads,'Broken.gguf'),'Not GGUF');
+  await page.evaluate(()=>{
+    const now=Date.now;
+    Date.now=()=>now()+65000;
+    window.dispatchEvent(new Event('focus'));
+    Date.now=now;
+  });
+  await page.locator('#composer .composer-model-switch[data-new]').waitFor();
+  await chip.tap();
+  await page.locator('#model-list [data-type="gguf"]',{hasText:'Broken'}).tap();
+  await page.locator('#agent-check',{hasText:'not a valid GGUF'}).waitFor();
+  assert.equal((await server.store.getSettings()).activeModel.id,active.id);
+  await page.keyboard.press('Escape');
+  await page.locator('#toast').waitFor({state:'hidden'});
+  let received;
+  server.localModels.streamChat=async opts=>{
+    received={model:opts.id,text:opts.messages.at(-1).content};
+    opts.onDelta('Your phone is connected.');
+    return 'Your phone is connected.';
+  };
+  if(process.env.JARVIS_PHONE_SHOTS){
+    await page.locator('#prompt').fill('');
+    await page.locator('#prompt').blur();
+    await page.screenshot({path:path.join(process.env.JARVIS_PHONE_SHOTS,'home.png')});
+    await page.locator('#prompt').fill('Keep this draft');
+  }
+  await page.locator('#send-button').tap();
+  await page.locator('#messages .assistant.is-done',{hasText:'Your phone is connected.'}).waitFor();
+  assert.deepEqual(received,{model:active.id,text:'Keep this draft'});
+  await page.locator('#prompt').fill('Another message');
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:720});
+    const box=await chip.boundingBox();
+    if(process.env.JARVIS_PHONE_SHOTS)await page.screenshot({path:path.join(process.env.JARVIS_PHONE_SHOTS,'phone-'+width+'.png')});
+    assert.ok(box.width>42 && box.x+box.width<width,JSON.stringify({width,box}));
+    assert.ok(await page.locator('#send-button').evaluate(b=>b.getBoundingClientRect().right<=innerWidth));
+  }
+  await page.setViewportSize({width:390,height:780});
+  await checkDrawers(page);
+  await page.setViewportSize({width:390,height:780});
+  await page.reload();
+  await page.locator('#search-chats-button').tap();
+  await page.locator('#chat-search').waitFor();
+  await page.evaluate(()=>document.getElementById('phone-close-chats').click());
+  await page.locator('#search-chats-button').tap();
+  await page.locator('#chat-search').fill('connected');
+  await page.locator('#chats-list .history-item .chat-open').first().tap();
+  await page.locator('#messages .assistant.is-done',{hasText:'Your phone is connected.'}).waitFor();
+  await page.locator('#sidebar-toggle').tap();
+  await page.locator('#search-chats-button').tap();
+  await page.locator('#assistants-nav').tap();
+  await page.locator('#assistants-screen').waitFor();
+  await page.locator('#more-options').tap();
+  await page.evaluate(()=>document.getElementById('phone-close-widgets').click());
+  await page.locator('.wa-composer .composer-model-switch').click();
+  await page.locator('#model-list [data-type="local"]').click();
+  await page.locator('#model-dialog[open]').waitFor({state:'hidden'});
+  assert.equal((await server.store.getSettings()).activeModel.type,'local');
+  assert.deepEqual(errors,[]);
+});
