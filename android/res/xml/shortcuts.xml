@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="change" android:enabled="true" android:shortcutShortLabel="@string/change">
+        <intent android:action="app.jarvis.phone.CHANGE" android:targetPackage="app.jarvis.phone" android:targetClass="app.jarvis.phone.MainActivity" />
+    </shortcut>
+</shortcuts>

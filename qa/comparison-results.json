@@ -1,0 +1,360 @@
+{
+  "context": 65536,
+  "seed": 1,
+  "temperature": 0,
+  "gpuLayers": 53,
+  "plannedPair": {
+    "started": "2026-12-24T09:56:37.492Z",
+    "reuseProfile": true,
+    "timeoutSeconds": 180,
+    "maxRequests": 16,
+    "maxTokensPerRequest": 1536,
+    "results": [
+      {
+        "id": "receivables",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 50882,
+        "modelMs": 45905,
+        "calls": 4,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 2,
+        "errors": [],
+        "output": "{\n  \"count\": 3,\n  \"total\": 525,\n  \"byCustomer\": {\n    \"Apex\": 400,\n    \"Bee\": 125\n  },\n  \"invoiceIds\": [100, 104, 105]\n}\n"
+      },
+      {
+        "id": "receivables",
+        "client": "hermes",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 111452,
+        "modelMs": 25841,
+        "calls": 3,
+        "actions": [
+          "read_file",
+          "write_file"
+        ],
+        "errors": [],
+        "output": "{\"count\": 3, \"total\": 525, \"byCustomer\": {\"Apex\": 400, \"Bee\": 125}, \"invoiceIds\": [100, 104, 105]}"
+      },
+      {
+        "id": "contacts",
+        "client": "hermes",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 37392,
+        "modelMs": 26773,
+        "calls": 3,
+        "actions": [
+          "read_file",
+          "write_file"
+        ],
+        "errors": [],
+        "output": "email,name\nben@example.test,Ben\nkim@example.test,\"Lo, Kim\"\nzoe@example.test,Zoe\n"
+      },
+      {
+        "id": "contacts",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 49244,
+        "modelMs": 48748,
+        "calls": 4,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 2,
+        "errors": [],
+        "output": "email,name\nben@example.test,Ben\nkim@example.test,\"Lo, Kim\"\nzoe@example.test,Zoe\n"
+      },
+      {
+        "id": "oncall",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 56387,
+        "modelMs": 55699,
+        "calls": 4,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 2,
+        "errors": [],
+        "output": "{\n  \"open\": [\"auth\", \"export\", \"payments\"],\n  \"breached\": [\"auth\"],\n  \"oldest\": \"auth\",\n  \"ages\": {\n    \"auth\": 21,\n    \"export\": 8,\n    \"payments\": 10\n  }\n}\n"
+      },
+      {
+        "id": "oncall",
+        "client": "hermes",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 56547,
+        "modelMs": 31025,
+        "calls": 3,
+        "actions": [
+          "read_file",
+          "write_file"
+        ],
+        "errors": [],
+        "output": "{\n  \"open\": [\n    \"auth\",\n    \"export\",\n    \"payments\"\n  ],\n  \"breached\": [\n    \"auth\"\n  ],\n  \"oldest\": \"auth\",\n  \"ages\": {\n    \"auth\": 21,\n    \"export\": 8,\n    \"payments\": 10\n  }\n}\n"
+      },
+      {
+        "id": "calendar",
+        "client": "hermes",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 51451,
+        "modelMs": 40907,
+        "calls": 3,
+        "actions": [
+          "read_file",
+          "write_file"
+        ],
+        "errors": [],
+        "output": "{\"starts\": [\"10:00\", \"11:00\", \"13:30\", \"14:30\", \"15:00\"], \"count\": 5, \"earliest\": \"10:00\", \"latest\": \"15:00\"}\n"
+      },
+      {
+        "id": "calendar",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 62927,
+        "modelMs": 62474,
+        "calls": 4,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 2,
+        "errors": [],
+        "output": "{\n  \"starts\": [\"10:00\", \"11:00\", \"13:30\", \"14:30\", \"15:00\"],\n  \"count\": 5,\n  \"earliest\": \"10:00\",\n  \"latest\": \"15:00\"\n}\n"
+      },
+      {
+        "id": "release-config",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 34369,
+        "modelMs": 34134,
+        "calls": 4,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 2,
+        "errors": [],
+        "output": "{\"env\":\"prod\",\"debug\":false,\"limits\":{\"cpu\":4,\"ram\":8},\"regions\":[\"ap\"]}"
+      },
+      {
+        "id": "release-config",
+        "client": "hermes",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 43261,
+        "modelMs": 19463,
+        "calls": 3,
+        "actions": [
+          "read_file",
+          "write_file"
+        ],
+        "errors": [],
+        "output": "{\n  \"env\": \"prod\",\n  \"debug\": false,\n  \"limits\": {\n    \"cpu\": 4,\n    \"ram\": 8\n  },\n  \"regions\": [\n    \"ap\"\n  ]\n}\n"
+      },
+      {
+        "id": "code-repair",
+        "client": "hermes",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 31733,
+        "modelMs": 21754,
+        "calls": 3,
+        "actions": [
+          "read_file",
+          "write_file"
+        ],
+        "errors": [],
+        "output": "function fee(cents, member) {\n  if (typeof cents !== 'number' || !Number.isInteger(cents) || cents < 0) {\n    return null;\n  }\n  if (cents >= 5000) {\n    return 0;\n  }\n  return member ? 150 : 400;\n}\n"
+      },
+      {
+        "id": "code-repair",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 36975,
+        "modelMs": 36719,
+        "calls": 4,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 2,
+        "errors": [],
+        "output": "function fee(cents, member) {\n  if (typeof cents !== 'number' || !Number.isInteger(cents) || cents < 0) {\n    return null;\n  }\n  if (cents >= 5000) {\n    return 0;\n  }\n  return member ? 150 : 400;\n}\n"
+      }
+    ],
+    "memory": [
+      {
+        "question": "Where did I say I left the two-wheeler?",
+        "valid": true
+      },
+      {
+        "question": "Which spot did I pick for the indoor flower?",
+        "valid": true
+      },
+      {
+        "question": "What was the name of my first teacher?",
+        "valid": true
+      }
+    ],
+    "model": "Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf",
+    "autoPlan": true
+  },
+  "directJarvis": {
+    "started": "2026-12-24T10:10:33.465Z",
+    "autoPlan": false,
+    "reuseProfile": true,
+    "timeoutSeconds": 180,
+    "maxRequests": 16,
+    "maxTokensPerRequest": 1536,
+    "results": [
+      {
+        "id": "receivables",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 20413,
+        "modelMs": 15462,
+        "calls": 2,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 1,
+        "errors": [],
+        "output": "{\"count\": 3, \"total\": 525, \"byCustomer\": {\"Apex\": 400, \"Bee\": 125}, \"invoiceIds\": [100, 104, 105]}"
+      },
+      {
+        "id": "contacts",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 15485,
+        "modelMs": 15043,
+        "calls": 2,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 1,
+        "errors": [],
+        "output": "email,name\nben@example.test,Ben\nkim@example.test,\"Lo, Kim\"\nzoe@example.test,Zoe\n"
+      },
+      {
+        "id": "oncall",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 21244,
+        "modelMs": 20893,
+        "calls": 2,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 1,
+        "errors": [],
+        "output": "{\n  \"open\": [\n    \"auth\",\n    \"export\",\n    \"payments\"\n  ],\n  \"breached\": [\n    \"auth\"\n  ],\n  \"oldest\": \"auth\",\n  \"ages\": {\n    \"auth\": 21,\n    \"export\": 8,\n    \"payments\": 10\n  }\n}\n"
+      },
+      {
+        "id": "calendar",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 23004,
+        "modelMs": 21331,
+        "calls": 2,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 1,
+        "errors": [],
+        "output": "{\"starts\": [\"10:00\", \"11:00\", \"13:30\", \"14:30\", \"15:00\"], \"count\": 5, \"earliest\": \"10:00\", \"latest\": \"15:00\"}\n"
+      },
+      {
+        "id": "release-config",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 13402,
+        "modelMs": 10734,
+        "calls": 2,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 1,
+        "errors": [],
+        "output": "{\"env\": \"prod\", \"debug\": false, \"limits\": {\"cpu\": 4, \"ram\": 8}, \"regions\": [\"ap\"]}"
+      },
+      {
+        "id": "code-repair",
+        "client": "jarvis",
+        "passed": 4,
+        "complete": true,
+        "missed": [],
+        "clean": true,
+        "elapsedMs": 16313,
+        "modelMs": 13867,
+        "calls": 2,
+        "actions": [
+          "read_file",
+          "create_file"
+        ],
+        "stages": 1,
+        "errors": [],
+        "output": "function fee(cents, member) {\n  if (typeof cents !== \"number\" || !Number.isInteger(cents) || cents < 0) {\n    return null;\n  }\n  if (cents >= 5000) {\n    return 0;\n  }\n  return member ? 150 : 400;\n}\n"
+      }
+    ],
+    "model": "Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf"
+  }
+}

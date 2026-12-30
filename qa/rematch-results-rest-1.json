@@ -1,0 +1,98 @@
+{
+ "started": "2026-12-25T03:54:07.016Z",
+ "everydayNames": false,
+ "clients": [
+  "hermes"
+ ],
+ "limitSeconds": 900,
+ "maxCalls": 100,
+ "maxTokensPerCall": 8192,
+ "temperature": 0,
+ "results": [
+  {
+   "id": "line-patch",
+   "client": "hermes",
+   "pass": 1,
+   "passed": 7,
+   "total": 7,
+   "missed": [],
+   "clean": true,
+   "touched": [],
+   "complete": true,
+   "workMs": 900021,
+   "modelMs": 890790,
+   "startupMs": 20860,
+   "calls": 8,
+   "inputTokens": 29213,
+   "outputTokens": 30039,
+   "failure": "Time limit",
+   "errors": [],
+   "actions": [
+    "read_file docs/patch.md",
+    "read_file src/patch.js",
+    "read_file package.json",
+    "search_files",
+    "read_file test/patch.test.js",
+    "write_file src/patch.js",
+    "terminal npm test"
+   ],
+   "answer": "",
+   "files": {
+    "src/patch.js": "export function apply(text, edits) {\n  const lines = text.split('\\n');\n  const n = lines.length;\n  const sorted = [...edits].sort((a, b) => a.at - b.at);\n  const removed = new Set();\n  for (const edit of sorted) {\n    const { at, remove } = edit;\n    for (let k = 0; k < remove.length; k++) {\n      const lineNo = at + k;\n      if (removed.has(lineNo)) throw new Error(`Line ${lineNo} is changed twice`);\n    }\n    if (remove.length === 0) {\n      if (at < 1 || at > n + 1) throw new Error(`No line ${at}`);\n    } else {\n      for (let k = 0; k < remove.length; k++) {\n        const lineNo = at + k;\n        if (lineNo < 1 || lineNo > n) throw new Error(`No line ${lineNo}`);\n      }\n      for (let k = 0; k < remove.length; k++) {\n        if (lines[at + k - 1] !== remove[k]) throw new Error(`Line ${at + k} does not match`);\n      }\n    }\n    for (let k = 0; k < remove.length; k++) removed.add(at + k);\n  }\n  const insertionsByAt = new Map();\n  const replacementByStart = new Map();\n  for (const edit of edits) {\n    if (edit.remove.length === 0) {\n      if (!insertionsByAt.has(edit.at)) insertionsByAt.set(edit.at, []);\n      insertionsByAt.get(edit.at).push(edit);\n    } else {\n      replacementByStart.set(edit.at, edit);\n    }\n  }\n  const out = [];\n  let i = 1;\n  while (i <= n) {\n    const ins = insertionsByAt.get(i);\n    if (ins) for (const e of ins) out.push(...e.add);\n    const rep = replacementByStart.get(i);\n    if (rep) {\n      out.push(...rep.add);\n      for (let j = i + 1; j < i + rep.remove.length; j++) {\n        const inner = insertionsByAt.get(j);\n        if (inner) for (const e of inner) out.push(...e.add);\n      }\n      i += rep.remove.length;\n      continue;\n    }\n    out.push(lines[i - 1]);\n    i++;\n  }\n  const tail = insertionsByAt.get(n + 1);\n  if (tail) for (const e of tail) out.push(...e.add);\n  return out.join('\\n');\n}\n\nexport function invert(edits) {\n  if (edits.length === 0) return [];\n  const insertionsByAt = new Map();\n  const replacementByStart = new Map();\n  for (const edit of edits) {\n    if (edit.remove.length === 0) {\n      if (!insertionsByAt.has(edit.at)) insertionsByAt.set(edit.at, []);\n      insertionsByAt.get(edit.at).push(edit);\n    } else {\n      replacementByStart.set(edit.at, edit);\n    }\n  }\n  const maxAt = Math.max(...edits.map((e) => e.at));\n  const inverses = [];\n  let i = 1;\n  let newPos = 1;\n  while (i <= maxAt) {\n    const ins = insertionsByAt.get(i);\n    if (ins) {\n      for (const e of ins) {\n        inverses.push({ at: newPos, remove: [...e.add], add: [] });\n        newPos += e.add.length;\n      }\n    }\n    const rep = replacementByStart.get(i);\n    if (rep) {\n      inverses.push({ at: newPos, remove: [...rep.add], add: [...rep.remove] });\n      newPos += rep.add.length;\n      for (let j = i + 1; j < i + rep.remove.length; j++) {\n        const inner = insertionsByAt.get(j);\n        if (inner) {\n          for (const e of inner) {\n            inverses.push({ at: newPos, remove: [...e.add], add: [] });\n            newPos += e.add.length;\n          }\n        }\n      }\n      i += rep.remove.length;\n      continue;\n    }\n    if (i === maxAt) break;\n    newPos += 1;\n    i++;\n  }\n  return inverses;\n}\n"
+   }
+  }
+ ],
+ "model": "Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf",
+ "context": 65536,
+ "gpuLayers": 53,
+ "hermes": "Hermes Agent v1.1.0 · stable",
+ "hermesTools": {
+  "patch": [
+   "path",
+   "old_string",
+   "new_string",
+   "replace_all"
+  ],
+  "read_file": [
+   "path",
+   "offset",
+   "limit"
+  ],
+  "search_files": [
+   "pattern",
+   "target",
+   "path",
+   "file_glob",
+   "limit",
+   "offset",
+   "order",
+   "output_mode",
+   "context"
+  ],
+  "terminal": [
+   "command",
+   "background",
+   "timeout",
+   "workdir",
+   "pty",
+   "notify",
+   "heartbeat",
+   "persist_on_release"
+  ],
+  "write_file": [
+   "path",
+   "content"
+  ],
+  "tool_search": [
+   "queries",
+   "limit"
+  ],
+  "tool_describe": [
+   "names"
+  ],
+  "tool_call": [
+   "calls"
+  ]
+ },
+ "finished": "2026-12-25T04:13:58.818Z"
+}

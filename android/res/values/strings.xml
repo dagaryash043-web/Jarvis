@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis</string>
+    <string name="title">Connect to Jarvis</string>
+    <string name="intro">Open /devices in Jarvis on your PC. Enter the phone address and pairing code below. Keep the PC running to chat and switch models from your phone.</string>
+    <string name="address">PC address</string>
+    <string name="address_hint">my-pc.example.ts.net</string>
+    <string name="code">Pairing code</string>
+    <string name="code_hint">ABCD-2345</string>
+    <string name="connect">Connect</string>
+    <string name="change">Change PC</string>
+    <string name="connecting">Connecting…</string>
+    <string name="need_code">Your PC answered. Enter a new pairing code to finish.</string>
+    <string name="bad_address">Enter the address of your PC, such as my-pc.example.ts.net.</string>
+    <string name="not_private">Use an https address or a Tailscale address. Other http addresses would send your access key without protection.</string>
+    <string name="not_found">This address was not found. Check the spelling and that Tailscale is on for this phone and your PC.</string>
+    <string name="no_answer">Your PC does not answer. Check that it is on, that Jarvis is running and that Tailscale is connected.</string>
+    <string name="not_secure">The secure connection could not be verified, so nothing was sent. Check the address.</string>
+    <string name="remote_off">Jarvis answered, but access from other devices is off. Turn it on on your PC first.</string>
+    <string name="not_jarvis">Something answered at this address, but it is not Jarvis.</string>
+    <string name="page_failed">The connection to Jarvis was lost. Try again.</string>
+    <string name="saved">Saved to Downloads: %1$s</string>
+    <string name="save_failed">The file could not be saved.</string>
+    <string name="too_large">This file is too large for the app. Open it on your PC.</string>
+    <string name="mic_off">Allow the microphone in the phone settings to use voice.</string>
+    <string name="no_app">No app on this phone can open that link.</string>
+</resources>
