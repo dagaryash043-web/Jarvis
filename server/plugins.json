@@ -1,0 +1,362 @@
+[
+  {
+    "id": "gmail",
+    "name": "Gmail",
+    "description": "Read, search and draft email in your Gmail inbox.",
+    "category": "Communication",
+    "icon": "/app-icons/gmail.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "google-calendar",
+    "name": "Google Calendar",
+    "description": "See your schedule and create calendar events.",
+    "category": "Productivity",
+    "icon": "/app-icons/google-calendar.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "google-contacts",
+    "name": "Google Contacts",
+    "description": "Look up people and contact details.",
+    "category": "Communication",
+    "icon": "/app-icons/google-contacts.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "google-docs",
+    "name": "Google Docs",
+    "description": "Read and edit documents stored in Google Drive.",
+    "category": "Files",
+    "icon": "/app-icons/google-docs.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "description": "Find and open files stored in Google Drive.",
+    "category": "Files",
+    "icon": "/app-icons/google-drive.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "google-sheets",
+    "name": "Google Sheets",
+    "description": "Read and update spreadsheets in your workspace.",
+    "category": "Files",
+    "icon": "/app-icons/google-sheets.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "google-slides",
+    "name": "Google Slides",
+    "description": "Read and build presentations in Google Slides.",
+    "category": "Files",
+    "icon": "/app-icons/google-slides.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "google-tasks",
+    "name": "Google Tasks",
+    "description": "Manage your task lists and to-dos.",
+    "category": "Productivity",
+    "icon": "/app-icons/google-tasks.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "excel",
+    "name": "Microsoft Excel",
+    "description": "Work with workbooks saved in Microsoft 365.",
+    "category": "Files",
+    "icon": "/app-icons/excel.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "onedrive",
+    "name": "OneDrive",
+    "description": "Find and open files stored in OneDrive.",
+    "category": "Files",
+    "icon": "/app-icons/onedrive.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "outlook",
+    "name": "Outlook Mail",
+    "description": "Read, search and draft email in Outlook.",
+    "category": "Communication",
+    "icon": "/app-icons/outlook.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "outlook-calendar",
+    "name": "Outlook Calendar",
+    "description": "See your schedule and create calendar events.",
+    "category": "Productivity",
+    "icon": "/app-icons/outlook-calendar.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "outlook-contacts",
+    "name": "Outlook Contacts",
+    "description": "Look up people and contact details.",
+    "category": "Communication",
+    "icon": "/app-icons/outlook-contacts.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "sharepoint",
+    "name": "SharePoint",
+    "description": "Browse sites, documents and lists.",
+    "category": "Files",
+    "icon": "/app-icons/sharepoint.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "teams",
+    "name": "Microsoft Teams",
+    "description": "Search chats, channels and meetings.",
+    "category": "Communication",
+    "icon": "/app-icons/teams.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "word",
+    "name": "Microsoft Word",
+    "description": "Work with documents saved in Microsoft 365.",
+    "category": "Files",
+    "icon": "/app-icons/word.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "box",
+    "name": "Box",
+    "description": "Find and open files stored in Box.",
+    "category": "Files",
+    "icon": "/app-icons/box.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "dropbox",
+    "name": "Dropbox",
+    "description": "Find and open files stored in Dropbox.",
+    "category": "Files",
+    "icon": "/app-icons/dropbox.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "canva",
+    "name": "Canva",
+    "description": "Find and work with your Canva designs.",
+    "category": "Files",
+    "icon": "/app-icons/canva.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "description": "Find and inspect your Figma files and components.",
+    "category": "Files",
+    "icon": "/app-icons/figma.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "microsoft-todo",
+    "name": "Microsoft To Do",
+    "description": "Manage task lists and to-dos in Microsoft To Do.",
+    "category": "Productivity",
+    "icon": "/app-icons/microsoft-todo.svg",
+    "kind": "connect-account"
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "description": "Find and work with pages and databases in Notion.",
+    "category": "Productivity",
+    "icon": "/app-icons/notion.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "atlassian",
+    "name": "Atlassian Rovo",
+    "description": "Work with Jira and Confluence through Atlassian Rovo.",
+    "category": "Productivity",
+    "icon": "/app-icons/atlassian.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "description": "Read issues, projects and comments in Linear.",
+    "category": "Productivity",
+    "icon": "/app-icons/linear.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "asana",
+    "name": "Asana",
+    "description": "Find projects, tasks and assignments in Asana.",
+    "category": "Productivity",
+    "icon": "/app-icons/asana.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "monday",
+    "name": "monday.com",
+    "description": "Find and manage boards, items and updates.",
+    "category": "Productivity",
+    "icon": "/app-icons/monday.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "clickup",
+    "name": "ClickUp",
+    "description": "Look up tasks, lists and documents from your workspace.",
+    "category": "Productivity",
+    "icon": "/app-icons/clickup.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "todoist",
+    "name": "Todoist",
+    "description": "Find and manage tasks, projects and comments.",
+    "category": "Productivity",
+    "icon": "/app-icons/todoist.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "airtable",
+    "name": "Airtable",
+    "description": "Work with bases, tables and records you can access.",
+    "category": "Productivity",
+    "icon": "/app-icons/airtable.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "description": "Search Slack and work with conversations your app can access.",
+    "category": "Communication",
+    "icon": "/app-icons/slack.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "description": "Search and read repositories, issues and pull requests.",
+    "category": "Development",
+    "icon": "/app-icons/github.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "sentry",
+    "name": "Sentry",
+    "description": "Look up Sentry organizations and projects with read access.",
+    "category": "Development",
+    "icon": "/app-icons/sentry.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare",
+    "description": "Look up Cloudflare docs and work with your account.",
+    "category": "Development",
+    "icon": "/app-icons/cloudflare.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "context7",
+    "name": "Context7",
+    "description": "Find up-to-date library documentation and code examples.",
+    "category": "Development",
+    "icon": "/app-icons/context7.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "openai-docs",
+    "name": "OpenAI Docs",
+    "description": "Search OpenAI API, ChatGPT and Codex documentation.",
+    "category": "Development",
+    "icon": "/app-icons/openai-docs.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "microsoft-learn",
+    "name": "Microsoft Learn",
+    "description": "Search official Microsoft documentation and code samples.",
+    "category": "Development",
+    "icon": "/app-icons/microsoft-learn.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "aws-knowledge",
+    "name": "AWS Knowledge",
+    "description": "Search AWS documentation, regions and service availability.",
+    "category": "Development",
+    "icon": "/app-icons/aws-knowledge.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "webflow",
+    "name": "Webflow",
+    "description": "Work with your Webflow sites and CMS collections.",
+    "category": "Development",
+    "icon": "/app-icons/webflow.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "exa",
+    "name": "Exa",
+    "description": "Search the web and extract text from public pages.",
+    "category": "Research",
+    "icon": "/app-icons/exa.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "firecrawl",
+    "name": "Firecrawl",
+    "description": "Search, scrape and extract content from public websites.",
+    "category": "Research",
+    "icon": "/app-icons/firecrawl.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "hugging-face",
+    "name": "Hugging Face Hub",
+    "description": "Find public models, datasets and Spaces on the Hub.",
+    "category": "Research",
+    "icon": "/app-icons/hugging-face.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "description": "Search CRM records and use tools you authorize.",
+    "category": "CRM",
+    "icon": "/app-icons/hubspot.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "apollo",
+    "name": "Apollo.io",
+    "description": "Research companies and prospects with your Apollo account.",
+    "category": "CRM",
+    "icon": "/app-icons/apollo.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "description": "Work with Stripe data permitted by your agent API key.",
+    "category": "Commerce",
+    "icon": "/app-icons/stripe.svg",
+    "kind": "mcp-url"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "description": "Ask Claude for a second opinion or help with a draft.",
+    "category": "Research",
+    "icon": "/app-icons/claude.svg",
+    "kind": "built-in"
+  }
+]

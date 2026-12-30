@@ -1,0 +1,159 @@
+[
+  {
+    "id": "analysis",
+    "name": "Data analysis",
+    "description": "Calculate statistics, filter and group rows from CSV, TSV or Excel attachments. Explore charts and download results.",
+    "icon": "/tool-icons/table.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["analyze_table"]
+  },
+  {
+    "id": "project-files",
+    "name": "Code folders",
+    "description": "Edit code, run commands and test websites with or without a server. Desktop and mobile tests also need Interactive browser.",
+    "icon": "/tool-icons/folder.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["project_list", "project_search", "project_read", "project_patch", "project_test", "project_run", "project_shell", "project_jobs", "project_output", "project_preview", "project_app"]
+  },
+  {
+    "id": "images",
+    "name": "Image generation",
+    "description": "Generate or edit one image with Codex cloud. Sends the prompt and optional reference image and uses your Codex allowance.",
+    "icon": "/tool-icons/image.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["generate_image"]
+  },
+  {
+    "id": "schedules",
+    "name": "Scheduled tasks",
+    "description": "Create and manage reminders, searches and independent AI prompts in chat or Schedules.",
+    "icon": "/tool-icons/clock.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["create_schedule", "list_schedules", "update_schedule"]
+  },
+  {
+    "id": "chat-search",
+    "name": "Past chats",
+    "description": "Let the model search your earlier chats when you ask about them. It only gets messages it was already allowed to see.",
+    "icon": "/tool-icons/search.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["search_chats"]
+  },
+  {
+    "id": "web-search",
+    "name": "Online Search",
+    "description": "Search the web, read public pages and cite live results and sources in chat.",
+    "icon": "/tool-icons/search.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["web_search", "fetch_page"]
+  },
+  {
+    "id": "browser",
+    "name": "Interactive browser",
+    "description": "Compare public sites in tabs across messages. Each chat has an isolated session that closes after 10 minutes of inactivity.",
+    "icon": "/tool-icons/search.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["browser_action"]
+  },
+  {
+    "id": "calculator",
+    "name": "Calculator",
+    "description": "Check arithmetic, percentages, units and time zones locally during tasks. No scripts or network access.",
+    "icon": "/tool-icons/table.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["calculate","convert_time"]
+  },
+  {
+    "id": "code",
+    "name": "JavaScript",
+    "description": "Run JavaScript tests and calculations in isolated QuickJS with no files or network.",
+    "icon": "/tool-icons/computer.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["run_javascript"]
+  },
+  {
+    "id": "workspace",
+    "name": "Workspace files",
+    "description": "Create and read workspace files. Arrange PDF pages and save edited copies of Excel, Word, PowerPoint, text and code files.",
+    "icon": "/tool-icons/search.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["list_files", "read_file", "edit_file", "edit_cells", "arrange_pdf", "create_file"]
+  },
+  {
+    "id": "computer-use",
+    "name": "Computer Use",
+    "description": "Open apps, inspect Windows controls, use buttons and fields, capture screenshots or send keyboard and mouse input.",
+    "icon": "/tool-icons/computer.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": [
+      "computer_screenshot",
+      "computer_windows",
+      "computer_open",
+      "computer_find_app",
+      "computer_start_app",
+      "computer_inspect",
+      "computer_control",
+      "computer_focus",
+      "computer_click",
+      "computer_move",
+      "computer_type",
+      "computer_key"
+    ]
+  },
+  {
+    "id": "memory",
+    "name": "Memory",
+    "description": "Remember durable facts and preferences you ask Jarvis to keep, recall them in later chats and forget them on request. Secrets are never stored.",
+    "icon": "/tool-icons/clock.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["remember", "recall", "forget"]
+  },
+  {
+    "id": "skills",
+    "name": "Skills",
+    "description": "Load reusable Markdown workflows saved in Agent Hub > Skills and follow their steps when a task matches.",
+    "icon": "/tool-icons/folder.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["list_skills", "load_skill"]
+  },
+  {
+    "id": "subagents",
+    "name": "Subagents",
+    "description": "Run independent tasks with selected read-only tools. In Tasks, you can also authorize one new named file per job.",
+    "icon": "/tool-icons/search.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["spawn_subagent", "list_subagents", "subagent_result"]
+  },
+  {
+    "id": "mcp",
+    "name": "MCP servers",
+    "description": "Use tools from Model Context Protocol servers you add in Agent Hub > MCP. Every call follows your permission setting.",
+    "icon": "/tool-icons/computer.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["mcp_call"]
+  },
+  {
+    "id": "sandbox",
+    "name": "Sandbox",
+    "description": "Run trusted programs in a temporary workspace. Local programs can access your files and network. Choose Docker for container isolation.",
+    "icon": "/tool-icons/computer.svg",
+    "kind": "built-in",
+    "defaultEnabled": true,
+    "capabilities": ["sandbox_exec"]
+  }
+]
