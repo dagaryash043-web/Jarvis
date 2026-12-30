@@ -1,0 +1,48 @@
+{
+  "name": "Jarvis",
+  "short_name": "Jarvis",
+  "description": "Local-first desktop assistant with tools, memory, skills, MCP, sandboxed programs and messaging gateways.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Memory",
+      "short_name": "Memory",
+      "url": "/?tab=memory"
+    },
+    {
+      "name": "New chat",
+      "short_name": "Chat",
+      "url": "/?new=1"
+    }
+  ]
+}
