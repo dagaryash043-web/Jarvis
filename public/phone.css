@@ -1,0 +1,68 @@
+/* Keep the desktop sidebar, composer and More menu. Only the expanded
+   sidebar overlays the chat, so messages don't reflow during a swipe. */
+.phone-shade { display: none; }
+html:has(.app[data-phone]), body:has(.app[data-phone]) { overscroll-behavior-x: none; }
+.app[data-phone] {
+  --rail: calc(54px + env(safe-area-inset-left));
+  --sidebar-width: min(276px, 86vw);
+  --reveal: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 var(--rail);
+}
+.app[data-phone]:not([data-drawer=""]) { --reveal: 1; }
+[data-phone] .phone-shade {
+  display: block; position: fixed; inset: 0; z-index: 40;
+  background: rgba(0,0,0,.5); opacity: var(--reveal); pointer-events: none;
+}
+[data-phone]:not([data-drawer=""]) .phone-shade { pointer-events: auto; }
+[data-phone] #sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 41;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden auto; overscroll-behavior: contain;
+}
+[data-phone].sidebar-collapsed #sidebar { width: var(--rail); }
+[data-phone].sidebar-collapsed #sidebar .sidebar-nav { padding: 4px; }
+[data-phone].sidebar-collapsed #sidebar .sidebar-top { gap: 4px; padding-bottom: 4px; flex: none; }
+[data-phone].sidebar-collapsed #sidebar .sidebar-bottom { margin-top: auto; flex: none; gap: 0; }
+[data-phone].sidebar-collapsed #chat-search-wrap { display: none; }
+[data-phone] #sidebar :is(.nav-item,.chat-open,.icon-button),
+[data-phone] #utility-menu :is(.nav-item,.model-chip) { min-height: 44px; }
+[data-phone] #sidebar .icon-button { width: 44px; flex: none; }
+[data-phone] #sidebar .chat-more { opacity: 1; }
+[data-phone] #sidebar .sidebar-nav { flex: none; }
+[data-phone] #sidebar .chats-section { flex: 1 0 145px; }
+[data-phone] #sidebar .sidebar-bottom { flex: none; }
+[data-phone] #sidebar .chats-list { overscroll-behavior-y: contain; }
+[data-phone]:is([data-drawer="chats"],[data-drag="chats"]) #sidebar {
+  clip-path: inset(0 calc((100% - var(--rail)) * (1 - var(--reveal))) 0 0);
+}
+[data-phone]:is([data-drawer="widgets"],[data-drag="widgets"]) #sidebar { z-index: 39; }
+[data-phone] #utility-menu {
+  visibility: hidden; z-index: 42; left: max(8px,env(safe-area-inset-left));
+  bottom: max(12px,env(safe-area-inset-bottom)); max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  opacity: var(--reveal); transform: translateY(calc((1 - var(--reveal)) * 18px));
+  overscroll-behavior: contain;
+}
+[data-phone]:is([data-drawer="widgets"],[data-drag="widgets"]) #utility-menu { visibility: visible; }
+[data-phone] #gpu-panel { white-space: normal; }
+[data-phone] #gpu-memory { text-align: right; }
+[data-phone] .topbar-left, [data-phone] .screen { min-width: 0; }
+[data-phone] .topbar { min-height: 52px; }
+[data-phone] .orb-stage { width: min(66vw, 44dvh, 350px); }
+[data-phone] .orb-status { font-size: clamp(17px,5vw,24px); margin-top: -1vh; }
+@media (max-width: 420px) {
+  [data-phone] .composer-area { padding-inline: 6px; }
+  [data-phone] .composer { padding: 8px; }
+  [data-phone] .chat-scroll { padding-inline: 9px; }
+  [data-phone] .composer-left .composer-model-switch { min-width: 52px; padding-inline: 6px; }
+  [data-phone] .composer-row { gap: 3px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) [data-phone]:not([data-drag]) .phone-shade { transition: opacity .2s; }
+  :root:not([data-motion="reduced"]) [data-phone]:not([data-drag]) #utility-menu { transition: opacity .16s, transform .16s; }
+  :root:not([data-motion="reduced"]) [data-phone]:not([data-drag])[data-drawer="chats"] #sidebar {
+    transition: clip-path .2s cubic-bezier(.2,.8,.2,1);
+  }
+  @starting-style {
+    [data-phone][data-drawer="chats"] #sidebar { clip-path: inset(0 calc(100% - var(--rail)) 0 0); }
+  }
+}

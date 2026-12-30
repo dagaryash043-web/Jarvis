@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <title>Jarvis</title>
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Jarvis">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <script src="/settings/look.js"></script>
+  <link rel="stylesheet" href="/settings.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/queue.css">
+  <link rel="stylesheet" href="/review.css">
+  <link rel="stylesheet" href="/folder-history.css">
+  <link rel="stylesheet" href="/themes.css">
+  <link rel="stylesheet" href="/motion.css">
+  <link rel="stylesheet" href="/phone.css">
+</head>
+<body class="accent-gold">
+  <div id="app" class="app">
+    <!-- Android 1.2 sends Back to the phone-close-* hooks. -->
+    <div class="phone-shade" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <button type="button" data-action="phone-panel" id="phone-close-chats" hidden aria-label="Close chats">×</button>
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M16 5.5 18.8 13.2 26.5 16 18.8 18.8 16 26.5 13.2 18.8 5.5 16 13.2 13.2Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">Jarvis</span>
+        </div>
+        <button type="button" id="sidebar-toggle" class="icon-button sidebar-toggle" data-action="toggle-sidebar" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button type="button" class="nav-item" data-action="new-chat" title="New chat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="nav-label">New chat</span>
+        </button>
+        <button type="button" class="nav-item" id="search-chats-button" data-action="toggle-chat-search" aria-expanded="false" aria-controls="chat-search-wrap" title="Search chats">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <span class="nav-label">Search chats</span>
+        </button>
+        <div id="chat-search-wrap" class="chat-search-wrap" hidden>
+          <label class="sr-only" for="chat-search">Search chats</label>
+          <input id="chat-search" class="text-input search-input" type="search" placeholder="Search titles and messages" maxlength="160" autocomplete="off" spellcheck="false">
+          <div id="history-status" role="status"></div>
+        </div>
+        <section class="sidebar-section project-section" aria-labelledby="projects-heading">
+          <div class="section-head">
+            <button type="button" id="projects-heading" class="nav-item" data-action="toggle-projects" aria-expanded="true" aria-controls="projects-list">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+              <span class="nav-label">Projects</span>
+            </button>
+            <button type="button" class="mini-button" data-action="open-project-dialog" aria-label="New project" title="New project">+</button>
+          </div>
+          <div id="projects-list" class="item-list" role="list" aria-label="Projects"></div>
+          <p id="projects-empty" class="empty-hint">No projects yet</p>
+        </section>
+        <button type="button" class="nav-item" id="browser-nav" data-action="page-control" data-page="toggle" aria-controls="side-page" aria-expanded="false" title="Browser" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span class="nav-label">Browser</span>
+        </button>
+        <button type="button" class="nav-item" id="assistants-nav" data-action="open-assistants" title="Assistant mode">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 20l1.8-4.8A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9.2 10.2h.01M12.2 10.2h.01M15.2 10.2h.01"/></svg>
+          <span class="nav-label">Assistants</span>
+        </button>
+      </nav>
+
+      <section class="sidebar-section chats-section" aria-labelledby="chats-heading">
+        <div class="section-head">
+          <h2 id="chats-heading" class="section-label">Recent</h2>
+        </div>
+        <div id="chats-list" class="item-list chats-list" role="list" aria-label="Chats"></div>
+        <p id="chats-empty" class="empty-hint">No chats yet</p>
+      </section>
+
+      <button type="button" class="nav-item" id="background-tasks" data-action="agent-background" hidden>Background tasks</button>
+      <div class="sidebar-bottom">
+        <button type="button" class="nav-item settings-button" data-action="open-settings" title="Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <span class="nav-label">Settings</span>
+        </button>
+        <button type="button" class="icon-button" id="more-options" data-action="more-options" aria-label="More options" title="More options" aria-controls="utility-menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        </button>
+      </div>
+    </aside>
+    <div id="utility-menu" class="menu" popover aria-label="More options">
+        <button type="button" data-action="phone-panel" id="phone-close-widgets" hidden aria-label="Close widgets">×</button>
+        <div class="profile">
+          <span id="user-avatar" class="avatar" aria-hidden="true">Y</span>
+          <span id="user-name" class="profile-name">You</span>
+        </div>
+        <div class="topbar-right">
+          <div id="gpu-panel" role="group" aria-label="Local model GPU usage" hidden>
+            <strong id="gpu-label">GPU</strong>
+            <span id="gpu-memory"></span>
+            <progress id="gpu-bar" max="1" value="0" aria-label="Model loading or video memory usage"></progress>
+            <span id="gpu-context" hidden></span>
+          </div>
+          <button type="button" id="model-chip" class="model-chip" data-action="open-model-dialog" title="Choose model" aria-label="Choose model">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span id="model-chip-label" class="model-chip-label">Local model</span>
+          </button>
+        </div>
+        <button type="button" class="nav-item" data-action="open-palette" title="Search chats, commands and settings (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <span class="nav-label">Search everything</span>
+        </button>
+        <button type="button" class="nav-item" id="desktop-nav" data-action="open-desktop" title="Desktop">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8M7 9l2 2-2 2m5 0h4"/></svg>
+          <span class="nav-label">Desktop</span>
+        </button>
+        <button type="button" class="nav-item" id="schedules-nav" data-action="open-schedules" title="Schedules">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+          <span class="nav-label">Schedules</span>
+          <span id="schedule-count" class="nav-label" aria-live="polite" hidden></span>
+        </button>
+        <button type="button" class="nav-item" id="plugins-nav" data-action="open-plugins" title="Plugins">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M17 14v6M14 17h6"/></svg>
+          <span class="nav-label">Plugins</span>
+        </button>
+        <button type="button" class="nav-item" id="agent-nav" data-action="open-agent" title="Agent Hub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 1 7.9V17a4 4 0 0 1-8 0v-1.1A4 4 0 0 1 8 8V7a4 4 0 0 1 4-4Z"/><path d="M9 10h.01M15 10h.01M9.5 16h5"/></svg>
+          <span class="nav-label">Agent Hub</span>
+        </button>
+    </div>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="chat-title" class="chat-title">New chat</h1>
+        </div>
+      </header>
+
+      <div id="model-notice" hidden>
+        <span id="model-notice-text" role="status"></span>
+        <button type="button" class="ghost-button" data-action="open-model-dialog">Choose model</button>
+      </div>
+      <p id="restart-required" class="goal-banner" role="alert" hidden>Close and reopen Jarvis to load the server update for step approvals.</p>
+      <section id="chat-screen" class="screen chat-screen" aria-label="Chat">
+        <div id="goal-banner" class="goal-banner" role="status" hidden>
+          <span class="goal-label">Goal</span>
+          <span id="goal-text" class="goal-text"></span>
+          <button type="button" class="secondary-button small-button" data-action="start-work" title="Use the selected model and current permissions">Work on goal</button>
+          <button type="button" class="icon-button goal-clear" data-action="clear-goal" aria-label="Clear active goal" title="Clear goal">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div id="chat-scroll" class="chat-scroll">
+          <div id="empty-state" class="empty-state">
+            <div class="orb-stage">
+              <canvas id="jarvis-orb" aria-label="Animated golden globe"></canvas>
+            </div>
+            <h2 id="orb-status" class="orb-status">What can I help with?</h2>
+          </div>
+          <div id="messages" class="messages" aria-live="polite" aria-label="Messages"></div>
+        </div>
+
+        <div class="composer-area">
+          <div id="composer" class="composer">
+            <div id="command-menu" class="menu command-menu" role="listbox" aria-label="Slash commands" hidden></div>
+            <div id="attachment-list" class="attachment-list" aria-label="Attached files" hidden></div>
+            <label class="sr-only" for="prompt">Message Jarvis</label>
+            <textarea id="prompt" class="prompt" rows="1" placeholder="Ask Jarvis anything" maxlength="100000" autocomplete="off"></textarea>
+            <div class="composer-row">
+              <div class="composer-left">
+                <button type="button" id="composer-plus" class="icon-button composer-plus" data-action="toggle-composer-menu" aria-label="Add to message" title="Message options" aria-haspopup="menu" aria-expanded="false" aria-controls="composer-menu">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+                <input type="file" id="file-input" class="sr-only" multiple tabindex="-1" aria-hidden="true">
+              </div>
+              <button type="button" id="voice-typing" class="icon-button" data-action="voice-typing" title="Speak a message" aria-label="Speak a message" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>
+              </button>
+              <button type="button" id="send-button" class="send-button" data-action="send-message" aria-label="Send message" title="Send message" disabled>
+                <svg id="send-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                <svg id="stop-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" hidden><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <div id="composer-menu" class="menu composer-menu" role="menu" aria-label="Message options" hidden>
+              <button type="button" class="menu-item" role="menuitem" data-action="attach-files">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11.5-8.8 8.8a5 5 0 0 1-7.07-7.07l9.2-9.2a3.3 3.3 0 0 1 4.67 4.67l-9.2 9.2a1.7 1.7 0 0 1-2.4-2.4l8.3-8.3"/></svg>
+                <span>Attach files</span>
+              </button>
+              <button type="button" class="menu-item" role="menuitem" data-action="open-saved-files" aria-haspopup="dialog" aria-controls="saved-files-dialog">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h6l3 3h7v14H4zM7 11h10M7 15h7"/></svg>
+                <span>Saved files</span>
+              </button>
+              <button type="button" class="menu-item" role="menuitem" data-action="open-excerpts" aria-haspopup="dialog" aria-controls="excerpt-dialog">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM8 9h8M8 13h5"/></svg>
+                <span>Chat excerpts</span>
+              </button>
+              <button type="button" class="menu-item" role="menuitem" data-action="composer-plugins">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M17 14v6M14 17h6"/></svg>
+                <span>Manage plugins</span>
+              </button>
+            </div>
+          </div>
+          <p class="composer-note">Jarvis can make mistakes. Check important information.</p>
+        </div>
+      </section>
+
+      <section id="assistants-screen" class="screen assistants-screen" aria-label="Assistant mode" hidden>
+        <div class="wa-layout">
+          <aside class="wa-sidebar" aria-label="Assistants and chats">
+            <div class="wa-sidebar-head">
+              <h2 class="wa-sidebar-title">Assistants</h2>
+              <div class="wa-sidebar-actions">
+                <button type="button" id="assistant-new-button" class="secondary-button small-button" data-action="open-assistant-dialog">New assistant</button>
+                <button type="button" id="assistant-new-chat" class="primary-button small-button" data-action="new-assistant-chat" aria-label="Start a new assistant chat" title="New chat">New chat</button>
+              </div>
+            </div>
+            <div id="assistant-list" class="assistant-list" role="list" aria-label="Cartoon assistants"></div>
+            <div class="wa-section-head">
+              <span class="section-label">Chats</span>
+            </div>
+            <div id="assistant-chats-list" class="assistant-chats-list" role="list" aria-label="Assistant chats"></div>
+            <p id="assistant-chats-empty" class="empty-hint wa-empty-hint">No assistant chats yet</p>
+          </aside>
+          <div class="wa-main">
+            <header class="wa-header">
+              <div class="wa-header-who">
+                <span class="wa-avatar wa-avatar-lg"><img id="assistant-chat-avatar" src="/avatars/star.svg" alt="" width="40" height="40"></span>
+                <div class="wa-header-text">
+                  <h2 id="assistant-chat-name">Jarvis</h2>
+                  <p id="assistant-chat-tagline">Your golden all-rounder</p>
+                </div>
+              </div>
+              <div class="wa-header-actions">
+                <button type="button" class="icon-button" id="assistant-chat-more" data-action="toggle-chat-menu" data-assistant="true" aria-label="Pin or export this chat" title="Pin or export this chat" aria-haspopup="menu" aria-expanded="false" disabled>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+                </button>
+                <button type="button" class="icon-button" id="assistant-chat-rename" data-action="rename-assistant-chat" aria-label="Rename assistant chat" title="Rename chat" disabled>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg>
+                </button>
+                <button type="button" class="icon-button" id="assistant-chat-delete" data-action="delete-assistant-chat" aria-label="Delete assistant chat" title="Delete chat" disabled>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+                </button>
+              </div>
+            </header>
+            <div id="assistant-goal-banner" class="goal-banner" role="status" hidden>
+              <span class="goal-label">Goal</span>
+              <span class="goal-text"></span>
+              <button type="button" class="secondary-button small-button" data-action="start-work" title="Use the selected model and current permissions">Work on goal</button>
+            </div>
+            <div id="assistant-scroll" class="wa-scroll">
+              <div id="assistant-empty" class="wa-welcome">
+                <span class="wa-avatar wa-avatar-xl"><img id="assistant-empty-avatar" src="/avatars/star.svg" alt="" width="84" height="84"></span>
+                <h3 id="assistant-empty-name">Jarvis</h3>
+                <p id="assistant-empty-tagline">Your golden all-rounder</p>
+                <div id="assistant-suggestions" class="wa-suggestions" aria-label="Suggested messages"></div>
+              </div>
+              <div id="assistant-messages" class="wa-messages" aria-live="polite" aria-label="Assistant chat messages"></div>
+            </div>
+            <div class="wa-composer-area">
+              <div class="wa-composer">
+                  <div id="assistant-attachments" class="attachment-list" aria-label="Assistant files" hidden></div>
+                <div id="assistant-command-menu" class="menu command-menu wa-command-menu" role="listbox" aria-label="Assistant slash commands" hidden></div>
+                <label class="sr-only" for="assistant-prompt">Message your assistant</label>
+                <textarea id="assistant-prompt" class="prompt wa-prompt" rows="1" placeholder="Message your assistant  (type / for commands)" maxlength="100000" autocomplete="off"></textarea>
+                <div class="composer-row">
+                  <div class="composer-left">
+                    <button type="button" id="assistant-plus" class="icon-button composer-plus" data-action="toggle-composer-menu" aria-label="Add to message" title="Add files or choose model" aria-haspopup="menu" aria-expanded="false" aria-controls="assistant-menu">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                  </div>
+                  <button type="button" id="assistant-send-button" class="send-button wa-send" data-action="send-assistant-message" aria-label="Send message" title="Send message" disabled>
+                  <svg id="assistant-send-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                  <svg id="assistant-stop-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" hidden><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>
+                  </button>
+                </div>
+              </div>
+              <p class="composer-note">Assistant mode uses whichever model is active. Type /help for commands.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="plugins-screen" class="screen plugins-screen" aria-label="Plugins" hidden>
+        <div class="plugins-header">
+          <div class="plugins-heading">
+            <button type="button" class="ghost-button" data-action="close-plugins">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+              <span>Back to chat</span>
+            </button>
+            <h2>Plugins</h2>
+            <p>Connect tools and data sources. Chat replies show the connected apps used for that turn.</p>
+          </div>
+          <div id="enabled-plugins" class="enabled-plugins" aria-label="Enabled plugins"></div>
+        <div class="plugins-tools">
+            <button type="button" class="secondary-button" data-action="open-connected-apps">Connected apps</button>
+            <label class="search-field" for="plugin-search">
+              <span class="sr-only">Search plugins</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+              <input id="plugin-search" class="text-input plugin-search" type="search" placeholder="Search plugins" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+        </div>
+        <section class="built-in-tools" aria-labelledby="tools-heading">
+          <div class="tools-head">
+            <div>
+              <h3 id="tools-heading">Built-in tools</h3>
+              <p>Extra abilities Jarvis can use while answering. Computer Use controls this Windows PC, so only turn it on when you want that.</p>
+            </div>
+            <span id="tools-count" class="plugins-count" role="status"></span>
+          </div>
+          <div id="tools-grid" class="tools-grid"></div>
+        </section>
+        <div id="plugin-filters" class="chip-row" role="group" aria-label="Plugin categories"></div>
+        <p id="plugins-count" class="plugins-count" role="status"></p>
+        <div id="plugins-grid" class="plugins-grid"></div>
+        <p id="plugins-no-results" class="no-results" hidden>No plugins match your search.</p>
+      </section>
+
+      <section id="agent-screen" class="screen agent-screen" aria-label="Agent Hub" hidden>
+        <div class="agent-header">
+          <div class="agent-heading">
+            <button type="button" class="ghost-button" data-action="close-agent">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+              <span>Back to chat</span>
+            </button>
+            <h2>Agent Hub</h2>
+            <p>Durable memory, reusable skills, MCP tools, read-only subagents, a sandbox, messaging gateways and paired devices. Secrets stay in owner-only local files and are never shown again after saving.</p>
+          </div>
+          <button type="button" class="secondary-button" data-action="agent-refresh">Refresh</button>
+        </div>
+        <div id="agent-tabs" class="agent-tabs" role="tablist" aria-label="Agent Hub sections">
+          <button type="button" role="tab" class="agent-tab" id="agent-tab-memory" data-action="agent-tab" data-tab="memory" aria-controls="agent-panel" aria-selected="true">Memory</button>
+          <button type="button" role="tab" class="agent-tab" id="agent-tab-skills" data-action="agent-tab" data-tab="skills" aria-controls="agent-panel" aria-selected="false" tabindex="-1">Skills</button>
+          <button type="button" role="tab" class="agent-tab" id="agent-tab-mcp" data-action="agent-tab" data-tab="mcp" aria-controls="agent-panel" aria-selected="false" tabindex="-1">MCP</button>
+          <button type="button" role="tab" class="agent-tab" id="agent-tab-tasks" data-action="agent-tab" data-tab="tasks" aria-controls="agent-panel" aria-selected="false" tabindex="-1">Subagents</button>
+          <button type="button" role="tab" class="agent-tab" id="agent-tab-gateways" data-action="agent-tab" data-tab="gateways" aria-controls="agent-panel" aria-selected="false" tabindex="-1">Gateways</button>
+          <button type="button" role="tab" class="agent-tab" id="agent-tab-sandbox" data-action="agent-tab" data-tab="sandbox" aria-controls="agent-panel" aria-selected="false" tabindex="-1">Sandbox</button>
+          <button type="button" role="tab" class="agent-tab" id="agent-tab-devices" data-action="agent-tab" data-tab="devices" aria-controls="agent-panel" aria-selected="false" tabindex="-1">Devices</button>
+        </div>
+        <p id="agent-status" class="status-line agent-status" role="status" aria-live="polite"></p>
+        <div id="agent-panel" class="agent-panel" role="tabpanel" aria-labelledby="agent-tab-memory" tabindex="-1"></div>
+      </section>
+    </main>
+    <section id="pair-screen" class="pair-screen" aria-labelledby="pair-title" hidden>
+      <form id="pair-form" class="pair-card" novalidate>
+        <h2 id="pair-title">Pair this browser</h2>
+        <p>This device is connecting to Jarvis over your network. On the Jarvis PC open Agent Hub, go to Devices and create a browser pairing code, then enter it here.</p>
+        <label class="field" for="pair-code">
+          <span>Pairing code</span>
+          <input class="text-input" id="pair-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="ABCD-EFGH" required>
+        </label>
+        <label class="field" for="pair-device-name">
+          <span>This device's name (optional)</span>
+          <input class="text-input" id="pair-device-name" name="deviceName" type="text" autocomplete="off" maxlength="60" placeholder="Phone or tablet">
+        </label>
+        <button type="button" class="primary-button" data-action="web-pair">Pair browser</button>
+        <p id="pair-status" class="status-line" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <aside id="side-page" aria-label="In-app browser" hidden>
+      <div class="page-controls">
+        <button type="button" data-action="page-control" data-page="back" class="icon-button" aria-label="Go back" title="Back" disabled>←</button>
+        <button type="button" data-action="page-control" data-page="forward" class="icon-button" aria-label="Go forward" title="Forward" disabled>→</button>
+        <button type="button" data-action="page-control" data-page="reload" class="icon-button" aria-label="Reload" title="Reload" disabled>↻</button>
+        <span id="page-title">Browser</span>
+        <button type="button" data-action="page-control" data-page="find" class="preview-text" title="Find on page (Ctrl+F)" aria-controls="page-find-bar" aria-expanded="false" disabled>Find</button>
+        <button type="button" data-action="page-control" data-page="new" class="icon-button" title="New tab" aria-label="New browser tab">+</button>
+        <button type="button" data-action="page-control" data-page="close" class="icon-button" title="Close and clear browser" aria-label="Close browser">×</button>
+      </div>
+      <div id="page-tabs" role="group" aria-label="Open browser tabs" hidden></div>
+      <form id="page-address-form">
+        <input type="text" class="text-input" id="page-address" aria-label="Web address or search" placeholder="Search or enter a URL" autocomplete="off" maxlength="8192" spellcheck="false">
+        <button type="submit" class="secondary-button">Go</button>
+      </form>
+      <div id="page-find-bar" hidden>
+        <input type="text" class="text-input" id="page-find" maxlength="300" aria-label="Find on page" placeholder="Find on page" autocomplete="off" spellcheck="false">
+        <span role="status" id="page-matches"></span>
+        <button type="button" class="icon-button" data-action="page-control" data-page="previous-match" aria-label="Previous match" title="Previous match (Shift+Enter)">↑</button>
+        <button type="button" class="icon-button" data-action="page-control" data-page="next-match" aria-label="Next match" title="Next match (Enter)">↓</button>
+        <button type="button" class="icon-button" data-action="page-control" data-page="end-find" aria-label="Close find" title="Close find (Esc)">×</button>
+      </div>
+      <div id="page-surface">
+        <p id="page-hint" role="status">Open a link from chat or enter a URL. Searches use DuckDuckGo.</p>
+      </div>
+      <div class="page-controls page-footer">
+        <span id="page-privacy">Temporary session</span>
+        <button type="button" class="secondary-button small-button" data-action="page-control" data-page="choose-pages" title="Review and attach text from selected tabs" hidden>Attach pages</button>
+        <button type="button" class="secondary-button small-button" data-action="page-control" data-page="excerpt" title="Attach selected text or up to 32,000 characters from this page to your draft" disabled>Attach text</button>
+      </div>
+    </aside>
+  </div>
+
+  <template id="composer-options">
+    <button type="button" class="composer-choice choice-model" data-action="open-model-dialog" aria-haspopup="dialog" aria-controls="model-dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>
+      <span class="choice-label">Model</span>
+      <svg class="choice-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <button type="button" class="composer-choice choice-plugins" data-action="quick-plugins" aria-label="Choose plugins and tools" title="Choose plugins and tools" aria-haspopup="dialog" aria-controls="choice-panel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+      <span class="choice-label">Plugins</span><span class="choice-count" hidden></span>
+    </button>
+    <button type="button" class="composer-choice choice-permissions" data-action="quick-permissions" aria-haspopup="dialog" aria-controls="choice-panel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+      <span class="choice-label">Ask each step</span>
+      <svg class="choice-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <button type="button" class="composer-choice choice-folder" data-action="open-folder" title="Code folder" aria-label="Code folder" aria-haspopup="dialog" aria-controls="folder-dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="m10 11-3 2.5 3 2.5m4-5 3 2.5-3 2.5"/></svg>
+      <span class="choice-label">Folder</span>
+    </button>
+  </template>
+
+  <dialog id="folder-dialog" class="dialog small-dialog" aria-labelledby="folder-title">
+    <div class="dialog-head"><h2 id="folder-title">Code folder</h2></div>
+    <div class="dialog-body">
+      <strong id="folder-path"></strong>
+      <p id="folder-rules" class="dialog-note" role="status" hidden></p>
+      <p class="dialog-note">This folder is shared by both chats. With Auto-approve, Muse can edit it without asking. The selected model can receive file contents and command output.</p>
+      <div id="command-trust" hidden>
+        <p class="dialog-note">Muse can run any command from this folder without asking while Auto-approve is on.</p>
+        <button type="button" class="secondary-button" data-action="revoke-commands">Ask before running commands</button>
+      </div>
+      <p id="folder-status" class="dialog-note"></p>
+      <div class="button-row">
+        <button type="button" class="secondary-button" data-action="detach-folder" hidden>Disconnect</button>
+        <button type="button" class="primary-button" data-action="choose-folder">Choose folder</button>
+      </div>
+      <section id="recent-folders" aria-labelledby="recent-folders-title" hidden>
+        <h3 id="recent-folders-title">Recent folders</h3>
+        <ul id="recent-folder-list"></ul>
+      </section>
+      <section id="folder-changes" hidden>
+        <label id="folder-range-label" for="folder-range">Review recent edits</label>
+        <select id="folder-range" class="text-input"></select>
+        <div class="folder-changes-head">
+          <strong id="folder-edit-label"></strong>
+          <div class="folder-edit-actions">
+            <button type="button" class="secondary-button" data-action="preview-patch">Preview patch</button>
+            <button type="button" class="primary-button" data-action="download-patch" hidden>Download patch</button>
+            <button type="button" class="secondary-button" data-action="undo-project-edit">Undo latest edit</button>
+          </div>
+        </div>
+        <pre id="folder-diff" tabindex="0" aria-label="Changes in selected edits, oldest first"></pre>
+        <p class="dialog-note" role="status" id="folder-undo-info"></p>
+      </section>
+      <details id="folder-history" hidden>
+        <summary>History</summary>
+        <p class="dialog-note" id="folder-history-note" role="status"></p>
+        <ol id="folder-history-list"></ol>
+      </details>
+      <div id="folder-examples" hidden>
+        <details id="patch-import">
+          <summary>Import a patch</summary>
+          <div class="folder-preview">
+            <input type="file" id="patch-file" class="text-input" aria-label="Unified patch file" accept=".patch,.diff" required>
+            <button type="button" class="secondary-button small-button" data-action="import-patch">Review patch file</button>
+          </div>
+          <p class="dialog-note">Choose a UTF-8 .patch or .diff file. Jarvis saves the diff in chat and asks before changing the folder.</p>
+        </details>
+          <label for="code-question">Ask about code</label>
+          <div class="folder-preview">
+            <input id="code-question" class="text-input" type="text" required maxlength="300" placeholder="Where is loadSettings called?">
+            <button type="button" class="secondary-button small-button" data-action="ask-code">Ask</button>
+          </div>
+          <p class="dialog-note">Ask the selected model about this folder. Start with [src] to search only that directory. Matching lines stay in the chat.</p>
+        <label for="preview-path">Test an HTML page</label>
+        <div class="folder-preview">
+          <input id="preview-path" class="text-input" type="text" value="index.html" maxlength="1000" placeholder="index.html" spellcheck="false">
+          <button type="button" class="secondary-button small-button" data-action="preview-project" data-view="desktop">Preview</button>
+        </div>
+        <p class="dialog-note">Run local HTML and JavaScript offline, then try controls in desktop and phone layouts. Jarvis saves the screenshot and test steps.</p>
+        <details class="app-test-options">
+          <summary>Test an app with a server</summary>
+          <label for="app-command">Start command</label>
+          <input id="app-command" class="text-input" type="text" maxlength="24000" placeholder="node server.js" spellcheck="false">
+          <label for="app-path">Page path</label>
+          <div class="folder-preview">
+            <input id="app-path" class="text-input" type="text" value="/" maxlength="2001" placeholder="/cart" spellcheck="false">
+            <button type="button" class="secondary-button small-button" data-action="preview-project" data-view="desktop" data-app="true">Start and test</button>
+          </div>
+          <p class="dialog-note">Test pages, API responses and WebSocket messages. Use a trusted server that reads PORT or accepts {port} in its arguments. Each test starts and stops the server. Use test data. Submissions can change records.</p>
+        </details>
+        <p class="dialog-note">Try these messages in chat</p>
+        <ul>
+          <li>List project files</li>
+          <li>Find "total" in this project</li>
+          <li>Read project file src/main.js</li>
+          <li>Run project tests</li>
+          <li>/run npm run build</li>
+          <li>Undo last project edit</li>
+        </ul>
+        <p class="dialog-note">Undo covers recent file edits while this folder stays connected. Commands can change files outside the folder, access accounts and use the network. Command output is saved in chat. Keep secrets out of commands.</p>
+      </div>
+      <div class="button-row"><button type="button" class="secondary-button" data-action="close-folder">Done</button></div>
+    </div>
+  </dialog>
+
+  <div id="choice-panel" popover="auto" role="dialog" aria-labelledby="choice-title">
+    <h3 id="choice-title"></h3>
+    <input id="choice-search" class="text-input" type="search" placeholder="Find tools and plugins" aria-label="Find tools and plugins" autocomplete="off" hidden>
+    <button type="button" class="secondary-button" id="choice-apps" data-action="open-connected-apps" hidden>Connected apps</button>
+    <div id="choice-list"></div>
+    <div id="choice-permits" role="group" aria-label="Steps allowed in chats" hidden></div>
+    <p id="choice-note"></p>
+  </div>
+
+  <dialog id="approval-dialog" class="dialog small-dialog" aria-labelledby="approval-title" aria-describedby="approval-source approval-notice">
+    <div class="dialog-head"><h2 id="approval-title">Approve this step?</h2></div>
+    <div class="dialog-body">
+      <p id="approval-source" class="dialog-note"></p>
+      <h3 id="approval-name"></h3>
+      <pre id="approval-args"></pre>
+      <p id="approval-notice" class="dialog-note"></p>
+      <p id="approval-expiry" class="dialog-note" role="timer" hidden></p>
+      <details id="approval-update" hidden>
+        <summary>Change the task</summary>
+        <div class="work-controls">
+          <textarea id="approval-guidance" class="text-input" aria-label="Correction for this task" rows="2" maxlength="12000" placeholder="What should Jarvis do instead?" required></textarea>
+          <button type="button" class="secondary-button small-button" data-action="correct-step">Skip and update</button>
+        </div>
+      </details>
+      <div class="button-row">
+        <button type="button" class="secondary-button" data-action="deny-step" autofocus>Deny</button>
+        <button type="button" class="primary-button" data-action="approve-step">Allow once</button>
+      </div>
+      <div id="approval-chat" hidden>
+        <p id="approval-chat-note" class="dialog-note"></p>
+        <button type="button" id="approval-chat-button" class="secondary-button" data-action="approve-chat" aria-describedby="approval-chat-note">Allow for this chat</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="chat-menu" class="menu chat-menu" role="menu" aria-label="Chat options" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Built by public/settings/index.js and public/model-picker.js -->
+  <dialog id="settings-dialog" class="set-screen" aria-labelledby="settings-title"></dialog>
+  <dialog id="model-dialog" class="set-dialog pick-dialog" aria-labelledby="model-dialog-title"></dialog>
+
+  <dialog id="linked-dialog" class="dialog" aria-labelledby="linked-title">
+    <div class="dialog-head">
+      <h2 id="linked-title">Connected apps</h2>
+      <button type="button" class="icon-button" data-action="close-connected-apps" aria-label="Close connected apps">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="schedule-bar">
+        <p class="dialog-note">Find apps available through your Codex sign-in. Linking allows Jarvis to propose actions. Review each one before it runs.</p>
+        <button type="button" class="primary-button" id="find-apps" data-action="discover-apps">Find apps</button>
+      </div>
+      <p class="dialog-note" id="linked-status" role="status"></p>
+      <div id="linked-list"></div>
+    </div>
+  </dialog>
+
+  <dialog id="app-actions-dialog" class="dialog" aria-labelledby="app-actions-title">
+    <div class="dialog-head">
+      <h2 id="app-actions-title">App actions</h2>
+      <button type="button" class="icon-button" data-action="close-app-actions" aria-label="Close app actions">×</button>
+    </div>
+    <div class="dialog-body">
+      <label class="field"><span>Find an action</span>
+        <input class="text-input" id="app-action-search" type="search" placeholder="Search, create, list…" autocomplete="off">
+      </label>
+      <label class="field"><span>Action</span><select class="text-input" id="app-action-name"></select></label>
+      <p id="app-action-info" class="dialog-note"></p>
+      <form id="app-action-form">
+        <div id="app-action-inputs"></div>
+        <p class="dialog-note">Use the linked account. Never enter passwords or API keys. The result stays in this dialog.</p>
+        <button type="submit" class="primary-button" id="review-app-action" disabled>Review action</button>
+      </form>
+      <p id="app-action-status" class="dialog-note" role="status"></p>
+      <div id="app-action-result" class="task-output"></div>
+    </div>
+  </dialog>
+
+  <dialog id="desktop-dialog" class="dialog" aria-labelledby="desktop-title">
+    <div class="dialog-head">
+      <h2 id="desktop-title">Desktop</h2>
+      <button type="button" class="icon-button" data-action="close-desktop" aria-label="Close Desktop">×</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-note">Choose an app or inspect an open window. Each step asks for approval. These controls work locally without sending data to a model.</p>
+      <div class="desktop-bar">
+        <label for="desktop-app">Open an app</label>
+        <select id="desktop-app" class="text-input">
+          <option value="calculator">Calculator</option><option value="notepad">Notepad</option><option value="paint">Paint</option>
+        </select>
+        <button type="button" class="secondary-button" data-action="desktop-action" data-kind="open">Open</button>
+        <button type="button" class="primary-button" id="desktop-refresh" data-action="desktop-action" data-kind="windows">List windows</button>
+      </div>
+      <div class="desktop-bar">
+        <input type="search" class="text-input" id="desktop-app-query" placeholder="Find other installed apps" aria-label="Installed app name" maxlength="100" autocomplete="off">
+        <button type="button" class="secondary-button" data-action="desktop-action" data-kind="find_app">Find apps</button>
+      </div>
+      <div id="desktop-matches" class="task-controls"></div>
+      <div class="desktop-bar" id="desktop-window-bar" hidden>
+        <select class="text-input" id="desktop-window" aria-label="Window to inspect"></select>
+        <button type="button" class="secondary-button" data-action="desktop-action" data-kind="inspect">Inspect window</button>
+        <label class="agent-check"><input type="checkbox" id="desktop-visual"> Read window text with OCR</label>
+        <input id="desktop-expected" class="text-input" type="text" maxlength="160" placeholder="Expected visible text (optional)" aria-label="Expected visible text">
+      </div>
+      <p id="desktop-status" class="dialog-note" role="status" aria-live="polite"></p>
+      <pre id="desktop-observed" class="agent-output" hidden></pre>
+      <input id="desktop-filter" class="text-input" type="search" placeholder="Filter controls by name or type" aria-label="Filter desktop controls" autocomplete="off" hidden>
+      <div id="desktop-controls"></div>
+    </div>
+  </dialog>
+
+  <dialog id="schedules-dialog" class="dialog" aria-labelledby="schedules-title">
+    <div class="dialog-head">
+      <h2 id="schedules-title">Schedules</h2>
+      <button type="button" class="icon-button" data-action="close-schedules" aria-label="Close schedules">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="schedule-bar">
+        <p class="dialog-note">Runs need Jarvis open or in the tray, and the PC awake.</p>
+        <button type="button" class="primary-button" data-action="new-schedule">+ New task</button>
+      </div>
+      <p id="schedules-warning" class="dialog-note" hidden></p>
+      <div id="schedule-list" aria-label="Saved tasks"></div>
+    </div>
+  </dialog>
+
+  <dialog id="schedule-editor" class="dialog" aria-labelledby="schedule-heading">
+    <form id="schedule-form">
+      <div class="dialog-head">
+        <h2 id="schedule-heading">New scheduled task</h2>
+        <button type="button" class="icon-button" data-action="close-schedule-editor" aria-label="Close schedule editor">×</button>
+      </div>
+      <div class="dialog-body">
+        <label class="field"><span>What should Jarvis do?</span>
+          <select class="text-input" id="schedule-kind">
+            <option value="reminder">Send me a reminder</option>
+            <option value="search">Search the web</option>
+            <option value="prompt">Ask the selected AI</option>
+            <option value="task">Do a task with tools</option>
+          </select>
+        </label>
+        <label class="field"><span id="schedule-label">Reminder</span>
+          <textarea class="text-input" id="schedule-text" rows="4" maxlength="4000" required></textarea>
+        </label>
+        <div class="schedule-grid">
+          <label class="field"><span>First run</span>
+            <input class="text-input" id="schedule-when" type="datetime-local" required>
+          </label>
+          <label class="field"><span>Repeat</span>
+            <select class="text-input" id="schedule-repeat">
+              <option value="once">Once</option>
+              <option value="hourly">Every hour</option>
+              <option value="daily">Every day</option>
+              <option value="weekdays">Monday to Friday</option>
+              <option value="weekly">Every week</option>
+              <option value="monthly">Every month</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>Time zone for this task</span>
+          <select class="text-input" id="schedule-zone" required></select>
+        </label>
+        <p id="schedule-zone-note" class="dialog-note"></p>
+        <fieldset id="schedule-tools" class="schedule-tools" hidden>
+          <legend>Tools it may use by itself</legend>
+        </fieldset>
+        <div class="schedule-grid">
+          <label class="field"><span>Send results to</span>
+            <select class="text-input" id="schedule-deliver"><option value="">Only here in Jarvis</option></select>
+          </label>
+          <label class="field"><span>If Jarvis was closed</span>
+            <select class="text-input" id="schedule-missed">
+              <option value="run">Run once when it opens</option>
+              <option value="skip">Skip that run</option>
+            </select>
+          </label>
+        </div>
+        <p id="schedule-info" class="dialog-note"></p>
+        <p class="status-line" id="schedule-error" role="alert"></p>
+        <div class="button-row button-row-end">
+          <button type="button" class="secondary-button" data-action="close-schedule-editor">Cancel</button>
+          <button type="submit" id="schedule-review" class="primary-button">Review task</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="schedule-results" class="dialog" aria-labelledby="schedule-results-title">
+    <div class="dialog-head">
+      <h2 id="schedule-results-title">Run history</h2>
+      <button type="button" class="icon-button" data-action="close-schedule-results" aria-label="Close run history">×</button>
+    </div>
+    <div class="dialog-body" id="schedule-history"></div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dialog small-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-head">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <button type="button" class="icon-button" data-action="close-confirm" aria-label="Close confirmation" title="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirm-message" class="dialog-note"></p>
+      <div class="button-row button-row-end">
+        <button type="button" class="secondary-button" data-action="close-confirm">Cancel</button>
+        <button type="button" id="confirm-button" class="danger-button" data-action="confirm-action">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="rename-dialog" class="dialog small-dialog" aria-labelledby="rename-title">
+    <form id="rename-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="rename-title">Rename chat</h2>
+        <button type="button" class="icon-button" data-action="close-rename-dialog" aria-label="Close rename dialog" title="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <label class="field" for="rename-input">
+          <span>Chat title</span>
+          <input id="rename-input" class="text-input" type="text" maxlength="120" autocomplete="off">
+        </label>
+        <p id="rename-status" class="status-line" role="status"></p>
+        <div class="button-row button-row-end">
+          <button type="button" class="secondary-button" data-action="close-rename-dialog">Cancel</button>
+          <button type="submit" class="primary-button">Save</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="project-dialog" class="dialog small-dialog" aria-labelledby="project-title">
+    <form id="project-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="project-title">New project</h2>
+        <button type="button" class="icon-button" data-action="close-project-dialog" aria-label="Close project dialog" title="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <label class="field" for="project-name">
+          <span>Project name</span>
+          <input id="project-name" class="text-input" type="text" maxlength="60" placeholder="Research, Work, Personal..." autocomplete="off">
+        </label>
+        <p id="project-status" class="status-line" role="status"></p>
+        <div class="button-row button-row-end">
+          <button type="button" class="secondary-button" data-action="close-project-dialog">Cancel</button>
+          <button type="submit" class="primary-button">Create project</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="plugin-dialog" class="dialog small-dialog" aria-labelledby="plugin-dialog-title">
+    <div class="dialog-head">
+      <h2 id="plugin-dialog-title">Connect plugin</h2>
+      <button type="button" class="icon-button" data-action="close-plugin-dialog" aria-label="Close plugin dialog" title="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="connect-head">
+        <span class="connect-icon"><img id="plugin-dialog-icon" src="/app-icons/plugin.svg" alt="" width="40" height="40"></span>
+        <div>
+          <h3 id="plugin-dialog-name">Plugin</h3>
+          <p id="plugin-dialog-kind" class="dialog-note"></p>
+        </div>
+      </div>
+      <p id="plugin-dialog-message" class="connect-message"></p>
+      <button type="button" class="secondary-button" data-action="open-connected-apps">Connected apps</button>
+      <div class="button-row button-row-end">
+        <button type="button" class="primary-button" data-action="close-plugin-dialog">Got it</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="assistant-dialog" class="dialog small-dialog" aria-labelledby="assistant-dialog-title">
+    <form id="assistant-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="assistant-dialog-title">New assistant</h2>
+        <button type="button" class="icon-button" data-action="close-assistant-dialog" aria-label="Close assistant dialog" title="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <label class="field" for="assistant-name">
+          <span>Name</span>
+          <input id="assistant-name" class="text-input" type="text" maxlength="40" placeholder="For example: Momo" autocomplete="off">
+        </label>
+        <label class="field" for="assistant-tagline">
+          <span>Tagline (optional)</span>
+          <input id="assistant-tagline" class="text-input" type="text" maxlength="80" placeholder="What is this assistant great at?" autocomplete="off">
+        </label>
+        <div class="field">
+          <span id="assistant-avatar-label">Cartoon avatar</span>
+          <div id="assistant-avatar-picker" class="avatar-picker" role="group" aria-labelledby="assistant-avatar-label"></div>
+        </div>
+        <label class="field" for="assistant-instructions">
+          <span>Personality and instructions</span>
+          <textarea id="assistant-instructions" class="text-input text-area" rows="3" maxlength="4000" placeholder="Describe how this assistant should talk and help."></textarea>
+        </label>
+        <p id="assistant-dialog-status" class="status-line" role="status"></p>
+        <div class="button-row button-row-end">
+          <button type="button" class="secondary-button" data-action="close-assistant-dialog">Cancel</button>
+          <button type="submit" class="primary-button">Save assistant</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="debug-dialog" class="dialog debug-dialog" aria-labelledby="debug-title">
+    <div class="dialog-head">
+      <h2 id="debug-title">Check Jarvis</h2>
+      <button type="button" class="icon-button" data-action="close-debug-dialog" aria-label="Close check" title="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="debug-toolbar">
+        <button type="button" class="secondary-button" data-action="refresh-debug">Check again</button>
+        <button type="button" class="secondary-button" data-action="copy-debug">Copy report</button>
+      </div>
+      <p id="doctor-status" class="status-line" role="status"></p>
+      <ul id="doctor-list"></ul>
+      <details>
+        <summary>Technical details</summary>
+        <p class="dialog-note">These can include names you chose. They are not part of the copied report.</p>
+        <div id="debug-body" class="debug-body"></div>
+      </details>
+    </div>
+  </dialog>
+
+  <dialog id="chat-documents" class="dialog" aria-labelledby="chat-documents-title">
+    <div class="dialog-head">
+      <h2 id="chat-documents-title">Search chat documents</h2>
+      <button type="button" class="secondary-button" data-action="close-chat-documents">Cancel</button>
+    </div>
+    <div class="saved-files-filter">
+      <p class="dialog-note">Choose up to eight earlier attachments from this chat. Only their saved text is used. Your current draft stays in place.</p>
+      <input id="chat-documents-filter" class="text-input" type="search" aria-label="Filter documents" placeholder="Filter by filename or message" autocomplete="off">
+    </div>
+    <div class="dialog-body" id="chat-documents-list"></div>
+    <div class="chat-documents-footer">
+      <input id="chat-documents-query" class="text-input" type="text" aria-label="Phrase or question" maxlength="400" placeholder="Phrase to find or question to ask" autocomplete="off">
+      <div class="saved-files-footer">
+        <span role="status" id="chat-documents-status"></span>
+        <button type="button" class="secondary-button" data-action="search-chat-documents" data-mode="find">Find exact text</button>
+        <button type="button" class="primary-button" data-action="search-chat-documents" data-mode="doc">Ask the model</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="excerpt-dialog" class="dialog" aria-labelledby="excerpt-title">
+    <div class="dialog-head">
+      <h2 id="excerpt-title">Chat excerpts</h2>
+      <button class="secondary-button" type="button" data-action="close-excerpts">Cancel</button>
+    </div>
+    <div class="saved-files-filter">
+      <input type="search" class="text-input" id="excerpt-query" maxlength="160" placeholder="Search messages and chat titles" aria-label="Search messages and chat titles">
+      <p class="dialog-note" id="excerpt-note"></p>
+      <div class="excerpt-paging">
+        <span id="excerpt-range"></span>
+        <button type="button" class="preview-text" data-action="excerpt-page" data-step="-1">Previous</button>
+        <button type="button" class="preview-text" data-action="excerpt-page" data-step="1">Next</button>
+      </div>
+    </div>
+    <div class="dialog-body" id="excerpt-list"></div>
+    <div class="saved-files-footer">
+      <span id="excerpt-status" role="status"></span>
+      <button type="button" class="secondary-button" data-action="review-excerpts">Review</button>
+      <button type="button" class="primary-button" data-action="attach-excerpts" hidden>Attach to draft</button>
+    </div>
+  </dialog>
+
+  <dialog id="join-dialog" class="dialog" aria-labelledby="join-title">
+    <div class="dialog-head">
+      <h2 id="join-title">Join tables</h2>
+      <button class="secondary-button" type="button" data-action="close-join">Cancel</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-note">Match two tables on this PC. Keys are case-sensitive. Surrounding spaces are ignored and blanks never match.</p>
+      <div id="join-fields" hidden>
+        <label>Left table<select class="text-input" id="join-left"></select></label>
+        <label>Right table<select class="text-input" id="join-right"></select></label>
+        <label>Left key<select class="text-input" id="join-left-key"></select></label>
+        <label>Right key<select class="text-input" id="join-right-key"></select></label>
+        <label>Include<select class="text-input" id="join-type">
+          <option value="left">All left rows</option>
+          <option value="inner">Matches only</option>
+          <option value="full">All rows from both tables</option>
+          <option value="unmatched">Left rows without a match</option>
+        </select></label>
+        <label>Result<select class="text-input" id="join-operation">
+          <option value="rows">Joined rows</option>
+          <option value="count">Count rows</option>
+          <option value="sum">Sum</option>
+          <option value="average">Average</option>
+          <option value="median">Median</option>
+          <option value="min">Minimum</option>
+          <option value="max">Maximum</option>
+          <option value="distinct">Distinct count</option>
+        </select></label>
+        <label>Measure<select class="text-input" id="join-column"></select></label>
+        <label>Group by<select class="text-input" id="join-group"></select></label>
+      </div>
+      <p class="dialog-note" id="join-notice"></p>
+    </div>
+    <div class="saved-files-footer">
+      <span id="join-status" role="status"></span>
+      <button type="button" class="primary-button" data-action="run-join" disabled>Analyze locally</button>
+    </div>
+  </dialog>
+
+  <dialog id="page-picker" class="dialog" aria-labelledby="page-picker-title">
+    <div class="dialog-head">
+      <h2 id="page-picker-title">Attach pages</h2>
+      <button type="button" class="secondary-button" data-action="page-control" data-page="cancel-pages">Cancel</button>
+    </div>
+    <div class="dialog-body">
+      <p id="page-picker-note" class="dialog-note"></p>
+      <div id="page-picker-list"></div>
+    </div>
+    <div class="saved-files-footer">
+      <span id="page-picker-status" role="status"></span>
+      <button type="button" class="secondary-button" data-action="page-control" data-page="choose-again" hidden>Back</button>
+      <button type="button" class="primary-button" data-action="page-control" data-page="review-pages" disabled>Review text</button>
+      <button type="button" class="primary-button" data-action="page-control" data-page="add-pages" hidden>Add to draft</button>
+    </div>
+  </dialog>
+
+  <dialog id="saved-files-dialog" class="dialog" aria-labelledby="saved-files-title">
+    <div class="dialog-head">
+      <h2 id="saved-files-title">Saved files</h2>
+      <button class="secondary-button" type="button" data-action="close-saved-files">Cancel</button>
+    </div>
+    <div class="saved-files-filter">
+      <input class="text-input" type="search" id="saved-files-query" aria-label="Search saved files" placeholder="Search names or extensions" autocomplete="off" autofocus>
+      <p class="dialog-note">Workspace files and generated images from all chats on this PC. Adding files keeps them in your draft until you send.</p>
+    </div>
+    <div id="saved-files-list" class="dialog-body"></div>
+    <div class="saved-files-footer">
+      <span id="saved-files-status" role="status"></span>
+      <button type="button" class="primary-button" data-action="attach-saved" disabled>Add to draft</button>
+    </div>
+  </dialog>
+
+  <dialog id="result-dialog" class="dialog result-dialog" aria-labelledby="result-title">
+    <div class="dialog-head">
+      <h2 id="result-title">Result</h2>
+      <button type="button" class="icon-button" data-action="close-result-dialog" aria-label="Close result" title="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div id="result-body" class="result-body markdown"></div>
+    </div>
+  </dialog>
+
+  <script src="/orb.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

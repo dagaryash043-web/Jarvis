@@ -1,0 +1,22 @@
+/* History in the Folder panel and the changed files below a program. */
+#folder-history { margin-block: 12px; }
+#folder-history > summary { padding-block: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+#folder-dialog:has(#folder-history[open]) { width: min(700px, 92vw); }
+#folder-history-list, .folder-state-files, .program-changes ul { display: grid; gap: 6px; margin: 8px 0; padding: 0; list-style: none; }
+#folder-history li, .program-changes li { min-width: 0; }
+.folder-state { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; justify-content: stretch; gap: 2px; padding-block: 7px; text-align: left; }
+.folder-state span { max-width: 100%; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.folder-state-detail { padding: 8px 0 8px 12px; border-left: 2px solid var(--border); }
+.folder-state-files li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.folder-state-files li > [data-file] { flex: 1 1 200px; min-width: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px 8px; height: auto; text-align: left; white-space: normal; }
+.folder-state-files code, .program-changes code { overflow-wrap: anywhere; font: 12px/1.5 var(--mono); }
+.change-kind { min-width: 56px; color: var(--muted); font-size: 12px; }
+.change-outside { color: var(--danger); font-size: 12px; }
+.folder-lines { flex: 1 0 100%; max-height: 32vh; margin: 0; padding: 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); overflow: auto; font: 12px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.folder-lines .added { color: var(--ok); }
+.folder-lines .removed { color: var(--danger); }
+.program-changes { margin-top: 6px; padding: 10px 14px; }
+.program-changes summary { cursor: pointer; font-size: 13px; }
+.program-changes ul { max-height: 240px; overflow: auto; }
+.program-changes li { display: flex; gap: 8px; }
+.program-changes p, .folder-changes-note { margin: 6px 0 0; color: var(--muted); font-size: 13px; }

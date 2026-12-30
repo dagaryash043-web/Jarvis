@@ -1,0 +1,133 @@
+/* Motion for the main window: 90 to 220 ms, transform and opacity only.
+   Everything rests visible, the styles below only describe where it comes from.
+   Loops are left to real activity. motion.js sets the data marks. */
+
+/* Layout that belongs to the motion, also without it. */
+.chats-section, .wa-sidebar, [data-flash] { position: relative; }
+.send-button svg { grid-area: 1 / 1; }
+.sidebar { transition: none; }
+.chat-ghost {
+  position: absolute; left: 12px; right: 12px; padding: 0 35px; line-height: 40px; pointer-events: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; color: var(--muted-strong);
+}
+
+/* The cursor takes no room, so the text does not shift when it goes. */
+.message.is-streaming .message-content::after { content: none; }
+.is-streaming .message-content > :is(p,h1,h2,h3,h4):last-child::after,
+.is-streaming .message-content > :is(ul,ol):last-child > li:last-child::after {
+  content: ""; position: absolute; width: 7px; height: 1.05em; margin: .3em 0 0 3px; border-radius: 1px;
+  background: var(--accent); animation: caret-blink 1s steps(2, start) infinite;
+}
+
+/* What Jarvis is doing: a quiet dot, the step and the seconds. */
+.thinking > summary .activity-title { animation: none; background: none; color: var(--text); font-weight: 550; }
+.thinking > summary::before { content: ""; width: 7px; height: 7px; margin: 0 2px 0 1px; border-radius: 50%; background: var(--accent); }
+.thinking > summary { flex-wrap: nowrap; max-width: 100%; }
+.thinking > summary > * { flex: none; }
+.thinking > summary .activity-title { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.activity-time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.activity-time:empty, .activity-bar:not(.thinking) .activity-time { display: none; }
+.activity-bar > .tool-receipt { list-style: none; padding-left: 0; }
+.tool-receipt li { position: relative; padding-left: 21px !important; }
+.tool-receipt li::before { content: "·" / ""; position: absolute; left: 3px; width: 12px; text-align: center; color: var(--muted); }
+.tool-receipt li[data-status=done]::before { content: "✓" / ""; color: var(--ok); }
+.tool-receipt li[data-status=failed]::before { content: "!" / ""; color: var(--danger); font-weight: 700; }
+.tool-receipt li[data-status=running]::before { content: ""; top: 9px; left: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.quick-row[aria-checked="true"] i { justify-content: flex-start; }
+.quick-row[aria-checked="true"] i::before { translate: 14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --out: cubic-bezier(.2,.8,.2,1); }
+
+  /* Starting up: hold the first picture until the saved state is in, 0.4 s at most. */
+  .app { animation: appear .12s ease-out .4s backwards; }
+  :root[data-ready] .app { animation-delay: 0s; }
+
+  /* Messages, blocks of streamed text and steps */
+  [data-enter=rise] { animation: rise .2s var(--out) backwards; }
+  [data-enter=fade] { animation: appear .16s ease-out; }
+  [data-ticked]::before { animation: pop .18s var(--out); }
+  .work-card [data-ticked] { animation: appear .18s ease-out; }
+  .thinking > summary::before, .tool-receipt li[data-status=running]::before { animation: breathe .9s ease-in-out infinite alternate; }
+  [data-flash]::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent);
+    opacity: 0; pointer-events: none; animation: flash .22s ease-out;
+  }
+  .status-line:is(.is-ok,.is-success) { animation: appear .2s ease-out; }
+
+  /* Step lists are small, so their height may follow. Longer details only fade in. */
+  .activity-bar:not(.work-card)::details-content {
+    display: grid; grid-template-rows: 0fr; opacity: 0;
+    transition: grid-template-rows .1s ease-in, opacity .1s ease-in, content-visibility .1s allow-discrete;
+  }
+  .activity-bar:not(.work-card)[open]::details-content {
+    grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows .17s var(--out), opacity .17s ease-out;
+  }
+  .activity-bar > .tool-receipt { min-height: 0; margin-block: 0; }
+  .activity-bar.work-card::details-content, .message-body details:not(.activity-bar)::details-content { transition: opacity .15s ease-out; }
+  .activity-bar.work-card:not([open])::details-content, .message-body details:not(.activity-bar,[open])::details-content { opacity: 0; }
+
+  /* Buttons and switches answer the press itself */
+  :root button {
+    transition: background-color .12s, border-color .12s, color .12s, filter .12s, opacity .12s, scale .12s var(--out);
+  }
+  :root button:active:not(:disabled) { scale: .96; transition-duration: .09s; }
+  :root :is(.nav-item,.chat-open,.menu-item,.project-item,.assistant-select,.model-option,.policy-row,.quick-row):active { scale: .985; }
+  :root .browse-hit:active { scale: none; }
+  .switch-knob { transition: transform .16s var(--out), background-color .16s, scale .1s; }
+  .switch:active .switch-knob, .quick-row:active i::before { scale: 1.15; }
+  .quick-row i { transition: background-color .16s; }
+  .quick-row i::before { transition: translate .16s var(--out), background-color .16s, scale .1s; }
+
+  /* Send turns into stop */
+  .send-button svg { transition: opacity .15s ease-out, scale .18s var(--out), rotate .18s var(--out); }
+  @starting-style {
+    #send-icon, #assistant-send-icon { opacity: 0; scale: .6; translate: 0 5px; }
+    #stop-icon, #assistant-stop-icon { opacity: 0; scale: 1.7; rotate: 45deg; }
+  }
+
+  /* Things that open come from their button, and go faster than they came.
+     A closed dialog is gone at once, only the dimmed page behind it fades back. */
+  .dialog { transition: opacity .17s var(--out), transform .17s var(--out), display .1s allow-discrete, overlay .1s allow-discrete; }
+  .dialog[open] { animation: none; }
+  .dialog:not([open]) { visibility: hidden; }
+  .dialog::backdrop { visibility: visible; opacity: 0; pointer-events: none; transition: opacity .1s ease-in, display .1s allow-discrete, overlay .1s allow-discrete; }
+  .dialog[open]::backdrop { opacity: 1; pointer-events: auto; transition: opacity .17s ease-out; }
+  @starting-style {
+    .dialog[open], .dialog[open]::backdrop { opacity: 0; }
+    .dialog[open] { transform: translate(var(--from-x, 0px), var(--from-y, 8px)) scale(.97); }
+  }
+  .menu, #choice-panel { transform-origin: 20px 100%; transition: opacity .1s ease-out, scale .14s var(--out); }
+  .chat-menu { transform-origin: calc(100% - 20px) 0; }
+  @starting-style {
+    .menu, #choice-panel:popover-open, #utility-menu:popover-open { opacity: 0; scale: .95; }
+    .command-menu { scale: 1; }
+  }
+  .toast { transform-origin: 100% 100%; transition: opacity .16s ease-out, transform .18s var(--out); }
+  .toast.is-visible { animation: none; }
+  .toast[hidden] {
+    opacity: 0; transform: translateY(5px);
+    transition: opacity .1s ease-in, transform .1s ease-in, display .1s allow-discrete, color 0s .1s, border-color 0s .1s;
+  }
+  #side-page { transition: opacity .15s ease-out, transform .18s var(--out); }
+  .plugins-screen, .agent-screen, .assistants-screen, #chat-search-wrap, #projects-list { transition: opacity .14s ease-out; }
+  @starting-style {
+    .toast { opacity: 0; transform: translateY(10px); }
+    #side-page { opacity: 0; transform: translateX(28px); }
+    .plugins-screen, .agent-screen, .assistants-screen, #chat-search-wrap { opacity: 0; }
+  }
+
+  @keyframes appear { from { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes pop { from { opacity: 0; scale: .4; } }
+  @keyframes flash { from { opacity: .22; } }
+  @keyframes breathe { from { opacity: .35; scale: .8; } }
+}
+
+/* The choice in Jarvis counts like the one in Windows. */
+:root[data-motion=reduced] *, :root[data-motion=reduced] *::before, :root[data-motion=reduced] *::after,
+:root[data-motion=reduced] *::backdrop, :root[data-motion=reduced] *::details-content { animation: none !important; transition: none !important; }
+
+/* Quiet text buttons under a reply: no grey box, no full width. */
+.message-actions .preview-text, .preview-text { background: transparent; }
+.read-aloud { align-self: flex-start; }
